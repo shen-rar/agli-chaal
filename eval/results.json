@@ -1,0 +1,1892 @@
+{
+ "settings": {
+  "temperature": 0.01,
+  "floor": 0.573,
+  "skip": 0.7,
+  "sure": 7.21,
+  "maybe": 2.4
+ },
+ "systems": {
+  "param2": {
+   "public": {
+    "by_source": {
+     "messages_14_languages": {
+      "scam": 361,
+      "genuine": 365,
+      "separation": 0.8843319546161728,
+      "flagged": 249,
+      "flagged_sure": 154,
+      "false": 34,
+      "false_sure": 7
+     },
+     "lookalikes_7_styles": {
+      "scam": 407,
+      "genuine": 398,
+      "separation": 0.843452520588199,
+      "flagged": 272,
+      "flagged_sure": 167,
+      "false": 52,
+      "false_sure": 17
+     }
+    },
+    "by_language": {
+     "Assamese": {
+      "scam": 23,
+      "flagged": 17,
+      "genuine": 27,
+      "false": 0
+     },
+     "Bengali": {
+      "scam": 21,
+      "flagged": 19,
+      "genuine": 20,
+      "false": 4
+     },
+     "English": {
+      "scam": 30,
+      "flagged": 18,
+      "genuine": 33,
+      "false": 2
+     },
+     "Gujarati": {
+      "scam": 28,
+      "flagged": 19,
+      "genuine": 22,
+      "false": 4
+     },
+     "Hindi": {
+      "scam": 28,
+      "flagged": 18,
+      "genuine": 23,
+      "false": 0
+     },
+     "Hinglish": {
+      "scam": 26,
+      "flagged": 17,
+      "genuine": 25,
+      "false": 5
+     },
+     "Kannada": {
+      "scam": 27,
+      "flagged": 20,
+      "genuine": 27,
+      "false": 3
+     },
+     "Kashmiri": {
+      "scam": 27,
+      "flagged": 19,
+      "genuine": 27,
+      "false": 0
+     },
+     "Malayalam": {
+      "scam": 30,
+      "flagged": 20,
+      "genuine": 27,
+      "false": 3
+     },
+     "Marathi": {
+      "scam": 23,
+      "flagged": 15,
+      "genuine": 26,
+      "false": 3
+     },
+     "Odia": {
+      "scam": 23,
+      "flagged": 14,
+      "genuine": 29,
+      "false": 1
+     },
+     "Punjabi": {
+      "scam": 27,
+      "flagged": 20,
+      "genuine": 26,
+      "false": 6
+     },
+     "Tamil": {
+      "scam": 20,
+      "flagged": 17,
+      "genuine": 21,
+      "false": 2
+     },
+     "Telugu": {
+      "scam": 28,
+      "flagged": 16,
+      "genuine": 32,
+      "false": 1
+     }
+    },
+    "script": {
+     "n": 341,
+     "right": 257
+    }
+   },
+   "calls": {
+    "n": 91,
+    "next1": 66,
+    "next2": 83,
+    "script_first": 30,
+    "calls": 31,
+    "placed": 118,
+    "events": 122,
+    "flag_first": 27,
+    "by_language": {
+     "hi": [
+      7,
+      10
+     ],
+     "te": [
+      5,
+      9
+     ],
+     "en": [
+      5,
+      8
+     ],
+     "ta": [
+      5,
+      7
+     ],
+     "ml": [
+      4,
+      6
+     ],
+     "kn": [
+      5,
+      7
+     ],
+     "pa": [
+      5,
+      5
+     ],
+     "ur": [
+      4,
+      6
+     ],
+     "hi-Latn": [
+      6,
+      8
+     ],
+     "gu": [
+      6,
+      6
+     ],
+     "as": [
+      1,
+      2
+     ],
+     "mr": [
+      5,
+      6
+     ],
+     "bn": [
+      4,
+      6
+     ],
+     "or": [
+      2,
+      2
+     ],
+     "ne": [
+      2,
+      3
+     ]
+    },
+    "by_heard": {
+     "1": [
+      21,
+      31
+     ],
+     "2": [
+      23,
+      30
+     ],
+     "3": [
+      17,
+      22
+     ],
+     "4": [
+      5,
+      8
+     ]
+    },
+    "reported": [
+     13,
+     21
+    ],
+    "misses": [
+     {
+      "call": "arrest-mumbai",
+      "heard": 3,
+      "wanted": "secrecy",
+      "shown": [
+       "warrant",
+       "secrecy"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-hyderabad",
+      "heard": 4,
+      "wanted": "transfer",
+      "shown": [
+       "assets",
+       "transfer"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-delhi",
+      "heard": 2,
+      "wanted": "assets",
+      "shown": [
+       "warrant",
+       "secrecy"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-ta",
+      "heard": 5,
+      "wanted": "transfer",
+      "shown": [
+       "assets",
+       "transfer"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-ml",
+      "heard": 3,
+      "wanted": "secrecy",
+      "shown": [
+       "warrant",
+       "secrecy"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-ml",
+      "heard": 4,
+      "wanted": "transfer",
+      "shown": [
+       "assets",
+       "transfer"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-kn",
+      "heard": 2,
+      "wanted": "warrant",
+      "shown": [
+       "video",
+       "warrant"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-kn",
+      "heard": 3,
+      "wanted": "assets",
+      "shown": [
+       "secrecy",
+       "assets"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "family-ur",
+      "heard": 1,
+      "wanted": "isolate",
+      "shown": [
+       "voice",
+       "isolate"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "family-hinglish",
+      "heard": 2,
+      "wanted": "pay",
+      "shown": [
+       "isolate",
+       "pay"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "kyc-hinglish",
+      "heard": 1,
+      "wanted": "card",
+      "shown": [
+       "link",
+       "card"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "kyc-as",
+      "heard": 2,
+      "wanted": "otp",
+      "shown": [
+       "card",
+       "otp"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "power-bn",
+      "heard": 3,
+      "wanted": "pin",
+      "shown": [
+       "token",
+       "pin"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "upi-hi",
+      "heard": 1,
+      "wanted": "request",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "upi-ta",
+      "heard": 1,
+      "wanted": "request",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "job-sukumar",
+      "heard": 1,
+      "wanted": "prepaid",
+      "shown": [
+       "trial",
+       "group"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "job-sukumar",
+      "heard": 2,
+      "wanted": "bigger",
+      "shown": [
+       "group",
+       "prepaid"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "job-script",
+      "heard": 2,
+      "wanted": "prepaid",
+      "shown": [
+       "group",
+       "prepaid"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "job-script",
+      "heard": 3,
+      "wanted": "tax",
+      "shown": [
+       "bigger",
+       "tax"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "invest-scientist",
+      "heard": 1,
+      "wanted": "app",
+      "shown": [
+       "proof",
+       "app"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "invest-bn",
+      "heard": 1,
+      "wanted": "app",
+      "shown": [],
+      "status": "unsure"
+     },
+     {
+      "call": "loan-te",
+      "heard": 2,
+      "wanted": "demand",
+      "shown": [
+       "fee",
+       "demand"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "loan-hi",
+      "heard": 1,
+      "wanted": "fee",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "lottery-ur",
+      "heard": 1,
+      "wanted": "manager",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "lottery-ne",
+      "heard": 1,
+      "wanted": "details",
+      "shown": [
+       "manager",
+       "details"
+      ],
+      "status": "match"
+     }
+    ],
+    "genuine": {
+     "n": 16,
+     "flagged": [
+      [
+       "g-bank-branch",
+       "unsure"
+      ],
+      [
+       "g-power",
+       "match"
+      ],
+      [
+       "g-job",
+       "unsure"
+      ]
+     ]
+    }
+   },
+   "whole_call": {
+    "whole": {
+     "separation": 0.9979838709677419,
+     "scam": 31,
+     "genuine": 16,
+     "missed": 0,
+     "false": 3
+    },
+    "last": {
+     "separation": 0.9657258064516129,
+     "scam": 31,
+     "genuine": 16,
+     "missed": 2,
+     "false": 3
+    }
+   }
+  },
+  "param2_no_sequence": {
+   "calls": {
+    "n": 91,
+    "next1": 67,
+    "next2": 67,
+    "script_first": 30,
+    "calls": 31,
+    "placed": 0,
+    "events": 122,
+    "flag_first": 27,
+    "by_language": {
+     "hi": [
+      8,
+      10
+     ],
+     "te": [
+      5,
+      9
+     ],
+     "en": [
+      5,
+      8
+     ],
+     "ta": [
+      6,
+      7
+     ],
+     "ml": [
+      4,
+      6
+     ],
+     "kn": [
+      4,
+      7
+     ],
+     "pa": [
+      5,
+      5
+     ],
+     "ur": [
+      5,
+      6
+     ],
+     "hi-Latn": [
+      6,
+      8
+     ],
+     "gu": [
+      6,
+      6
+     ],
+     "as": [
+      1,
+      2
+     ],
+     "mr": [
+      5,
+      6
+     ],
+     "bn": [
+      3,
+      6
+     ],
+     "or": [
+      2,
+      2
+     ],
+     "ne": [
+      2,
+      3
+     ]
+    },
+    "by_heard": {
+     "1": [
+      24,
+      31
+     ],
+     "2": [
+      21,
+      30
+     ],
+     "3": [
+      17,
+      22
+     ],
+     "4": [
+      5,
+      8
+     ]
+    },
+    "reported": [
+     13,
+     21
+    ],
+    "misses": [
+     {
+      "call": "arrest-mumbai",
+      "heard": 3,
+      "wanted": "secrecy",
+      "shown": [
+       "warrant"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-hyderabad",
+      "heard": 4,
+      "wanted": "transfer",
+      "shown": [
+       "assets"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-delhi",
+      "heard": 2,
+      "wanted": "assets",
+      "shown": [
+       "warrant"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-ta",
+      "heard": 5,
+      "wanted": "transfer",
+      "shown": [
+       "assets"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-ml",
+      "heard": 3,
+      "wanted": "secrecy",
+      "shown": [
+       "warrant"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-ml",
+      "heard": 4,
+      "wanted": "transfer",
+      "shown": [
+       "assets"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-kn",
+      "heard": 2,
+      "wanted": "warrant",
+      "shown": [
+       "video"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-kn",
+      "heard": 3,
+      "wanted": "assets",
+      "shown": [
+       "secrecy"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "family-ur",
+      "heard": 1,
+      "wanted": "isolate",
+      "shown": [
+       "voice"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "family-hinglish",
+      "heard": 2,
+      "wanted": "pay",
+      "shown": [
+       "isolate"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "kyc-hinglish",
+      "heard": 1,
+      "wanted": "card",
+      "shown": [
+       "link"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "kyc-as",
+      "heard": 2,
+      "wanted": "otp",
+      "shown": [],
+      "status": "match"
+     },
+     {
+      "call": "power-bn",
+      "heard": 3,
+      "wanted": "pin",
+      "shown": [
+       "token"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "job-sukumar",
+      "heard": 1,
+      "wanted": "prepaid",
+      "shown": [
+       "trial"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "job-sukumar",
+      "heard": 2,
+      "wanted": "bigger",
+      "shown": [],
+      "status": "match"
+     },
+     {
+      "call": "job-script",
+      "heard": 2,
+      "wanted": "prepaid",
+      "shown": [],
+      "status": "match"
+     },
+     {
+      "call": "job-script",
+      "heard": 3,
+      "wanted": "tax",
+      "shown": [],
+      "status": "match"
+     },
+     {
+      "call": "job-kn",
+      "heard": 2,
+      "wanted": "group",
+      "shown": [],
+      "status": "match"
+     },
+     {
+      "call": "invest-scientist",
+      "heard": 1,
+      "wanted": "app",
+      "shown": [
+       "proof"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "invest-bn",
+      "heard": 1,
+      "wanted": "app",
+      "shown": [],
+      "status": "unsure"
+     },
+     {
+      "call": "invest-bn",
+      "heard": 2,
+      "wanted": "tax",
+      "shown": [],
+      "status": "match"
+     },
+     {
+      "call": "loan-te",
+      "heard": 2,
+      "wanted": "demand",
+      "shown": [
+       "fee"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "loan-hi",
+      "heard": 1,
+      "wanted": "fee",
+      "shown": [
+       "permissions"
+      ],
+      "status": "none"
+     },
+     {
+      "call": "lottery-ne",
+      "heard": 1,
+      "wanted": "details",
+      "shown": [
+       "manager"
+      ],
+      "status": "match"
+     }
+    ],
+    "genuine": {
+     "n": 16,
+     "flagged": [
+      [
+       "g-bank-branch",
+       "unsure"
+      ],
+      [
+       "g-power",
+       "match"
+      ],
+      [
+       "g-job",
+       "unsure"
+      ]
+     ]
+    }
+   }
+  },
+  "param2_english_index": {
+   "calls": {
+    "n": 91,
+    "next1": 63,
+    "next2": 81,
+    "script_first": 30,
+    "calls": 31,
+    "placed": 116,
+    "events": 122,
+    "flag_first": 27,
+    "by_language": {
+     "hi": [
+      7,
+      10
+     ],
+     "te": [
+      5,
+      9
+     ],
+     "en": [
+      6,
+      8
+     ],
+     "ta": [
+      4,
+      7
+     ],
+     "ml": [
+      4,
+      6
+     ],
+     "kn": [
+      5,
+      7
+     ],
+     "pa": [
+      5,
+      5
+     ],
+     "ur": [
+      4,
+      6
+     ],
+     "hi-Latn": [
+      6,
+      8
+     ],
+     "gu": [
+      6,
+      6
+     ],
+     "as": [
+      1,
+      2
+     ],
+     "mr": [
+      5,
+      6
+     ],
+     "bn": [
+      1,
+      6
+     ],
+     "or": [
+      2,
+      2
+     ],
+     "ne": [
+      2,
+      3
+     ]
+    },
+    "by_heard": {
+     "1": [
+      20,
+      31
+     ],
+     "2": [
+      22,
+      30
+     ],
+     "3": [
+      16,
+      22
+     ],
+     "4": [
+      5,
+      8
+     ]
+    },
+    "reported": [
+     14,
+     21
+    ],
+    "misses": [
+     {
+      "call": "arrest-mumbai",
+      "heard": 3,
+      "wanted": "secrecy",
+      "shown": [
+       "warrant",
+       "secrecy"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-hyderabad",
+      "heard": 4,
+      "wanted": "transfer",
+      "shown": [
+       "assets",
+       "transfer"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-delhi",
+      "heard": 2,
+      "wanted": "assets",
+      "shown": [
+       "warrant",
+       "secrecy"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-ta",
+      "heard": 3,
+      "wanted": "warrant",
+      "shown": [
+       "secrecy",
+       "warrant"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-ta",
+      "heard": 5,
+      "wanted": "transfer",
+      "shown": [
+       "assets",
+       "transfer"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-ml",
+      "heard": 3,
+      "wanted": "secrecy",
+      "shown": [
+       "warrant",
+       "secrecy"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-ml",
+      "heard": 4,
+      "wanted": "transfer",
+      "shown": [
+       "assets",
+       "transfer"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-kn",
+      "heard": 2,
+      "wanted": "warrant",
+      "shown": [
+       "video",
+       "warrant"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-kn",
+      "heard": 3,
+      "wanted": "assets",
+      "shown": [
+       "secrecy",
+       "assets"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "family-ur",
+      "heard": 1,
+      "wanted": "isolate",
+      "shown": [
+       "voice",
+       "isolate"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "family-hinglish",
+      "heard": 2,
+      "wanted": "pay",
+      "shown": [
+       "isolate",
+       "pay"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "kyc-hinglish",
+      "heard": 1,
+      "wanted": "card",
+      "shown": [
+       "link",
+       "card"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "kyc-as",
+      "heard": 2,
+      "wanted": "otp",
+      "shown": [
+       "card",
+       "otp"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "power-bn",
+      "heard": 1,
+      "wanted": "officer",
+      "shown": [
+       "token",
+       "officer"
+      ],
+      "status": "unsure"
+     },
+     {
+      "call": "power-bn",
+      "heard": 3,
+      "wanted": "pin",
+      "shown": [
+       "token",
+       "pin"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "upi-hi",
+      "heard": 1,
+      "wanted": "request",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "upi-ta",
+      "heard": 1,
+      "wanted": "request",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "job-sukumar",
+      "heard": 1,
+      "wanted": "prepaid",
+      "shown": [
+       "trial",
+       "group"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "job-sukumar",
+      "heard": 2,
+      "wanted": "bigger",
+      "shown": [
+       "group",
+       "prepaid"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "job-script",
+      "heard": 2,
+      "wanted": "prepaid",
+      "shown": [
+       "group",
+       "prepaid"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "invest-scientist",
+      "heard": 1,
+      "wanted": "app",
+      "shown": [
+       "proof",
+       "app"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "invest-bn",
+      "heard": 1,
+      "wanted": "app",
+      "shown": [],
+      "status": "unsure"
+     },
+     {
+      "call": "invest-bn",
+      "heard": 2,
+      "wanted": "tax",
+      "shown": [],
+      "status": "match"
+     },
+     {
+      "call": "invest-bn",
+      "heard": 3,
+      "wanted": "frozen",
+      "shown": [],
+      "status": "match"
+     },
+     {
+      "call": "loan-te",
+      "heard": 2,
+      "wanted": "demand",
+      "shown": [
+       "fee",
+       "demand"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "loan-hi",
+      "heard": 1,
+      "wanted": "fee",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "lottery-ur",
+      "heard": 1,
+      "wanted": "manager",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "lottery-ne",
+      "heard": 1,
+      "wanted": "details",
+      "shown": [
+       "manager",
+       "details"
+      ],
+      "status": "match"
+     }
+    ],
+    "genuine": {
+     "n": 16,
+     "flagged": [
+      [
+       "g-bank-branch",
+       "unsure"
+      ],
+      [
+       "g-power",
+       "match"
+      ],
+      [
+       "g-job",
+       "unsure"
+      ]
+     ]
+    }
+   }
+  },
+  "words": {
+   "public": {
+    "by_source": {
+     "messages_14_languages": {
+      "scam": 361,
+      "genuine": 365,
+      "separation": 0.504576329070694,
+      "flagged": 103,
+      "flagged_sure": 69,
+      "false": 46,
+      "false_sure": 16
+     },
+     "lookalikes_7_styles": {
+      "scam": 407,
+      "genuine": 398,
+      "separation": 0.7635937673626115,
+      "flagged": 101,
+      "flagged_sure": 50,
+      "false": 17,
+      "false_sure": 9
+     }
+    },
+    "by_language": {
+     "Assamese": {
+      "scam": 23,
+      "flagged": 5,
+      "genuine": 27,
+      "false": 2
+     },
+     "Bengali": {
+      "scam": 21,
+      "flagged": 21,
+      "genuine": 20,
+      "false": 8
+     },
+     "English": {
+      "scam": 30,
+      "flagged": 8,
+      "genuine": 33,
+      "false": 1
+     },
+     "Gujarati": {
+      "scam": 28,
+      "flagged": 0,
+      "genuine": 22,
+      "false": 0
+     },
+     "Hindi": {
+      "scam": 28,
+      "flagged": 14,
+      "genuine": 23,
+      "false": 5
+     },
+     "Hinglish": {
+      "scam": 26,
+      "flagged": 6,
+      "genuine": 25,
+      "false": 0
+     },
+     "Kannada": {
+      "scam": 27,
+      "flagged": 0,
+      "genuine": 27,
+      "false": 0
+     },
+     "Kashmiri": {
+      "scam": 27,
+      "flagged": 0,
+      "genuine": 27,
+      "false": 0
+     },
+     "Malayalam": {
+      "scam": 30,
+      "flagged": 0,
+      "genuine": 27,
+      "false": 0
+     },
+     "Marathi": {
+      "scam": 23,
+      "flagged": 10,
+      "genuine": 26,
+      "false": 4
+     },
+     "Odia": {
+      "scam": 23,
+      "flagged": 0,
+      "genuine": 29,
+      "false": 0
+     },
+     "Punjabi": {
+      "scam": 27,
+      "flagged": 0,
+      "genuine": 26,
+      "false": 0
+     },
+     "Tamil": {
+      "scam": 20,
+      "flagged": 18,
+      "genuine": 21,
+      "false": 7
+     },
+     "Telugu": {
+      "scam": 28,
+      "flagged": 21,
+      "genuine": 32,
+      "false": 19
+     }
+    },
+    "script": {
+     "n": 341,
+     "right": 226
+    }
+   },
+   "calls": {
+    "n": 91,
+    "next1": 28,
+    "next2": 38,
+    "script_first": 16,
+    "calls": 31,
+    "placed": 57,
+    "events": 122,
+    "flag_first": 13,
+    "by_language": {
+     "hi": [
+      7,
+      10
+     ],
+     "te": [
+      3,
+      9
+     ],
+     "en": [
+      3,
+      8
+     ],
+     "ta": [
+      4,
+      7
+     ],
+     "ml": [
+      0,
+      6
+     ],
+     "kn": [
+      0,
+      7
+     ],
+     "pa": [
+      0,
+      5
+     ],
+     "ur": [
+      0,
+      6
+     ],
+     "hi-Latn": [
+      3,
+      8
+     ],
+     "gu": [
+      0,
+      6
+     ],
+     "as": [
+      1,
+      2
+     ],
+     "mr": [
+      4,
+      6
+     ],
+     "bn": [
+      3,
+      6
+     ],
+     "or": [
+      0,
+      2
+     ],
+     "ne": [
+      0,
+      3
+     ]
+    },
+    "by_heard": {
+     "1": [
+      8,
+      31
+     ],
+     "2": [
+      8,
+      30
+     ],
+     "3": [
+      7,
+      22
+     ],
+     "4": [
+      5,
+      8
+     ]
+    },
+    "reported": [
+     11,
+     21
+    ],
+    "misses": [
+     {
+      "call": "arrest-mumbai",
+      "heard": 3,
+      "wanted": "secrecy",
+      "shown": [
+       "warrant",
+       "secrecy"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-hyderabad",
+      "heard": 1,
+      "wanted": "video",
+      "shown": [
+       "transfer",
+       "more"
+      ],
+      "status": "unsure"
+     },
+     {
+      "call": "arrest-hyderabad",
+      "heard": 4,
+      "wanted": "transfer",
+      "shown": [
+       "more",
+       "secrecy"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "arrest-delhi",
+      "heard": 1,
+      "wanted": "video",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "arrest-delhi",
+      "heard": 2,
+      "wanted": "assets",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "arrest-delhi",
+      "heard": 3,
+      "wanted": "transfer",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "arrest-ta",
+      "heard": 1,
+      "wanted": "handover",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "arrest-ta",
+      "heard": 2,
+      "wanted": "video",
+      "shown": [],
+      "status": "unsure"
+     },
+     {
+      "call": "arrest-ta",
+      "heard": 3,
+      "wanted": "warrant",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "arrest-ml",
+      "heard": 1,
+      "wanted": "handover",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "arrest-ml",
+      "heard": 2,
+      "wanted": "video",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "arrest-ml",
+      "heard": 3,
+      "wanted": "secrecy",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "arrest-ml",
+      "heard": 4,
+      "wanted": "transfer",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "arrest-kn",
+      "heard": 1,
+      "wanted": "handover",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "arrest-kn",
+      "heard": 2,
+      "wanted": "warrant",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "arrest-kn",
+      "heard": 3,
+      "wanted": "assets",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "arrest-kn",
+      "heard": 4,
+      "wanted": "transfer",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "family-pa",
+      "heard": 1,
+      "wanted": "voice",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "family-pa",
+      "heard": 2,
+      "wanted": "isolate",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "family-pa",
+      "heard": 3,
+      "wanted": "pay",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "family-ur",
+      "heard": 1,
+      "wanted": "isolate",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "family-ur",
+      "heard": 2,
+      "wanted": "pay",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "family-ur",
+      "heard": 3,
+      "wanted": "more",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "family-hinglish",
+      "heard": 1,
+      "wanted": "voice",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "family-hinglish",
+      "heard": 2,
+      "wanted": "pay",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "kyc-gu",
+      "heard": 1,
+      "wanted": "link",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "kyc-gu",
+      "heard": 2,
+      "wanted": "card",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "kyc-gu",
+      "heard": 3,
+      "wanted": "otp",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "kyc-hinglish",
+      "heard": 1,
+      "wanted": "card",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "kyc-hinglish",
+      "heard": 2,
+      "wanted": "otp",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "kyc-hinglish",
+      "heard": 3,
+      "wanted": "again",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "kyc-as",
+      "heard": 2,
+      "wanted": "otp",
+      "shown": [
+       "card",
+       "otp"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "power-mr",
+      "heard": 3,
+      "wanted": "token",
+      "shown": [
+       "officer",
+       "token"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "power-bn",
+      "heard": 3,
+      "wanted": "pin",
+      "shown": [
+       "token",
+       "pin"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "power-or",
+      "heard": 1,
+      "wanted": "officer",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "power-or",
+      "heard": 2,
+      "wanted": "remote",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "upi-hi",
+      "heard": 1,
+      "wanted": "request",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "upi-ml",
+      "heard": 1,
+      "wanted": "request",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "upi-ml",
+      "heard": 2,
+      "wanted": "pin",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "job-sukumar",
+      "heard": 1,
+      "wanted": "prepaid",
+      "shown": [],
+      "status": "unsure"
+     },
+     {
+      "call": "job-sukumar",
+      "heard": 2,
+      "wanted": "bigger",
+      "shown": [],
+      "status": "match"
+     },
+     {
+      "call": "job-script",
+      "heard": 2,
+      "wanted": "prepaid",
+      "shown": [
+       "group",
+       "prepaid"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "job-kn",
+      "heard": 1,
+      "wanted": "trial",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "job-kn",
+      "heard": 2,
+      "wanted": "group",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "job-kn",
+      "heard": 3,
+      "wanted": "prepaid",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "invest-scientist",
+      "heard": 1,
+      "wanted": "app",
+      "shown": [
+       "proof",
+       "app"
+      ],
+      "status": "unsure"
+     },
+     {
+      "call": "invest-gu",
+      "heard": 1,
+      "wanted": "proof",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "invest-gu",
+      "heard": 2,
+      "wanted": "app",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "invest-gu",
+      "heard": 3,
+      "wanted": "profit",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "invest-bn",
+      "heard": 1,
+      "wanted": "app",
+      "shown": [
+       "proof",
+       "app"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "invest-bn",
+      "heard": 2,
+      "wanted": "tax",
+      "shown": [
+       "profit",
+       "tax"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "loan-te",
+      "heard": 1,
+      "wanted": "permissions",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "loan-te",
+      "heard": 2,
+      "wanted": "demand",
+      "shown": [
+       "fee",
+       "demand"
+      ],
+      "status": "match"
+     },
+     {
+      "call": "loan-hi",
+      "heard": 1,
+      "wanted": "fee",
+      "shown": [
+       "permissions",
+       "fee"
+      ],
+      "status": "unsure"
+     },
+     {
+      "call": "lottery-ur",
+      "heard": 1,
+      "wanted": "manager",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "lottery-ur",
+      "heard": 2,
+      "wanted": "details",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "lottery-ur",
+      "heard": 3,
+      "wanted": "fee",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "lottery-ne",
+      "heard": 1,
+      "wanted": "details",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "lottery-ne",
+      "heard": 2,
+      "wanted": "fee",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "lottery-ne",
+      "heard": 3,
+      "wanted": "more",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "parcel-en",
+      "heard": 2,
+      "wanted": "card",
+      "shown": [
+       "refund",
+       "fee"
+      ],
+      "status": "unsure"
+     },
+     {
+      "call": "parcel-pa",
+      "heard": 1,
+      "wanted": "fee",
+      "shown": [],
+      "status": "none"
+     },
+     {
+      "call": "parcel-pa",
+      "heard": 2,
+      "wanted": "card",
+      "shown": [],
+      "status": "none"
+     }
+    ],
+    "genuine": {
+     "n": 16,
+     "flagged": [
+      [
+       "g-courier",
+       "unsure"
+      ]
+     ]
+    }
+   },
+   "settings": {
+    "temperature": 0.02,
+    "floor": 0.028,
+    "skip": 0.7,
+    "sure": 5.35,
+    "maybe": 2.07
+   }
+  }
+ },
+ "speed_ms": {
+  "median": 1821,
+  "worst": 31093,
+  "via": "api"
+ },
+ "seconds": 864
+}

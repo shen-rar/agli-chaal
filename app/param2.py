@@ -24,6 +24,7 @@ import numpy as np
 MODEL_ID = "bharatgenai/Param2-Embedding-1.4B"
 # Pinned: the weights ship with Python code that we execute, so we only run the version we read.
 MODEL_REVISION = "87559b19396cd2de69b45854e4b148fb06fa047c"
+API_BASE, API_MODEL, API_TRIES = "https://api-3cf4b59f.bharatgen.com/v1", "param2-embedding", 3
 DIMENSIONS = 1024  # the model card reports almost no loss against the full 2048
 QUERY_INSTRUCTION = "Retrieve text based on user query."
 
@@ -85,8 +86,11 @@ class Param2:
         if self.backend == "saved":
             raise ModelUnavailable("Param 2 is not running, so only the built-in examples and taps work.")
         started = time.perf_counter()
-        with self._lock:
-            vectors = self._run_local(texts, kind) if self.backend == "local" else self._run_api(texts, kind)
+        if self.backend == "api":
+            vectors = self._run_api(texts, kind)
+        else:
+            with self._lock:
+                vectors = self._run_local(texts, kind)
         self.total_calls += 1
         self.calls.appendleft({
             "model": MODEL_ID, "via": self.backend, "kind": kind, "texts": len(texts),
@@ -114,21 +118,31 @@ class Param2:
         return np.concatenate(out)
 
     def _run_api(self, texts: list[str], kind: str) -> np.ndarray:
-        """OpenAI-style endpoint, as documented on the Param 2 Embedding model card."""
+        """The Embeddathon API (OpenAI-style, with `instruction` and `dimensions`)."""
         import httpx
 
-        base, secret = os.getenv("PARAM2_API_BASE"), os.getenv("PARAM2_API_KEY")
-        if not base:
-            raise ModelUnavailable("Set PARAM2_API_BASE to the API address shown in the Embeddathon portal.")
+        secret = os.getenv("PARAM2_API_KEY")
+        if not secret:
+            raise ModelUnavailable("Set PARAM2_API_KEY to use the API.")
+        url = os.getenv("PARAM2_API_BASE") or API_BASE
         out = []
-        for i in range(0, len(texts), 32):
-            body = {"model": os.getenv("PARAM2_API_MODEL", MODEL_ID), "input": texts[i:i + 32], "dimensions": DIMENSIONS}
-            if kind == "query":
-                body["instruction"] = QUERY_INSTRUCTION
-            r = httpx.post(f"{base.rstrip('/')}/embeddings", json=body, timeout=60,
-                           headers={"Authorization": f"Bearer {secret}"} if secret else {})
-            r.raise_for_status()
-            out += [d["embedding"] for d in sorted(r.json()["data"], key=lambda d: d["index"])]
+        with httpx.Client(base_url=url.rstrip("/"), timeout=90, headers={"Authorization": f"Bearer {secret}"}) as client:
+            for i in range(0, len(texts), 32):
+                body = {"model": os.getenv("PARAM2_API_MODEL") or API_MODEL, "input": texts[i:i + 32], "dimensions": DIMENSIONS}
+                if kind == "query":
+                    body["instruction"] = QUERY_INSTRUCTION
+                for attempt in range(API_TRIES):
+                    try:
+                        r = client.post("/embeddings", json=body)
+                    except httpx.TransportError:
+                        if attempt + 1 == API_TRIES:
+                            raise
+                    else:
+                        if r.status_code != 429 and r.status_code < 500 or attempt + 1 == API_TRIES:
+                            break
+                    time.sleep(2 ** attempt)
+                r.raise_for_status()
+                out += [d["embedding"] for d in sorted(r.json()["data"], key=lambda d: d["index"])]
         return np.asarray(out, np.float32)
 
 

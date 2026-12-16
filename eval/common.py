@@ -3,6 +3,7 @@ import hashlib
 import json
 import sys
 import zlib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -31,9 +32,14 @@ class CachedParam2:
 
     def encode(self, texts, kind):
         new = sorted({t for t in texts if key(t, kind) not in self.store})
-        if new:
-            for t, v in zip(new, self.model.encode(new, kind)):
-                self.store[key(t, kind)] = v
+        size = 32
+        with ThreadPoolExecutor(3 if self.model.backend == "api" else 1) as pool:
+            batches = [new[i:i + size] for i in range(0, len(new), size)]
+            for n, (batch, vectors) in enumerate(zip(batches, pool.map(lambda b: self.model.encode(b, kind), batches))):
+                self.store.update({key(t, kind): v for t, v in zip(batch, vectors)})
+                if n % 10 == 9:
+                    print(f"  {n + 1} of {len(batches)} batches", flush=True)
+                    self.save()
         return np.stack([self.store[key(t, kind)] for t in texts])
 
     def save(self):

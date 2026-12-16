@@ -251,6 +251,11 @@
         mr: "मागच्या महिन्याचं बिल अपडेट नाही, आज रात्री 9:30 ला तुमची वीज कापली जाईल. या नंबरवर फोन करा."
       told:
         - "I got a message that power supply will be disconnected tonight, contact the electricity officer immediately."
+        # How people say it at home: "current" and "light", not the formal word.
+        - "बिल नहीं भरा तो आज रात लाइट कट जाएगी, ऐसा मैसेज आया।"
+        - "বিল বাকি বলে আজ রাতে কারেন্টের লাইন কাটবে বলছে।"
+        - "பில் கட்டலன்னு இன்னைக்கு ராத்திரி கரண்ட் கட் பண்ணிடுவாங்களாம்."
+        - "बिल भरलं नाही म्हणून आज रात्री लाईट कापणार असा मेसेज आला."
     - id: officer
       do: check_bill
       say:

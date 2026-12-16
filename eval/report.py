@@ -43,6 +43,11 @@ def reach_table(s):
                   for k, n in (("param2", "**Agli Chaal (Param 2 + script order)**"), ("words", "Word matching + script order, no AI"))])
 
 
+def reach(s, system):
+    pairs = [v for k, v in s[system]["calls"]["by_language"].items() if k not in LANGUAGES]
+    return pct(sum(a for a, _ in pairs), sum(b for _, b in pairs))
+
+
 def detection_table(s):
     rows = []
     for source, label in (("messages_14_languages", "SMS-style messages, 14 languages"), ("lookalikes_7_styles", "Look-alike set, 7 writing styles")):
@@ -58,9 +63,10 @@ def write(r):
     p, w = s["param2"], s["words"]
     c, d = p["calls"], p["public"]
     g = c["genuine"]
-    story = calls()
+    story, whole = calls(), p["whole_call"]
     langs = len({x["lang"] for x in story["scam"]})
     speed = r.get("speed_ms")
+    via = "through the Embeddathon API, network included" if speed and speed["via"] == "api" else "on our laptop"
     flagged = ", ".join(f"`{i}` ({st})" for i, st in g["flagged"]) or "none"
     misses = {}
     for m in c["misses"]:
@@ -76,9 +82,10 @@ This file is written by `python eval/run.py`. No number here was typed by hand. 
 
 - **Predicting the caller's next move:** {pct(c['next1'], c['n'])} right on the first guess and {pct(c['next2'], c['n'])} within two guesses, over {c['n']} moments in {c['calls']} call stories in {langs} languages and writing styles.
 - **What the AI adds:** the same method with word matching in place of Param 2 gets {pct(s['words']['calls']['next1'], c['n'])} on the first guess.
-- **What the script order adds:** Param 2 on the last sentence alone gets {pct(s['param2_no_sequence']['calls']['next1'], c['n'])}.
-- **False alarms:** {len(g['flagged'])} of {g['n']} genuine call stories were questioned or flagged ({flagged}).
-{f"- **Speed:** a new sentence takes {speed['median']} ms (median, worst {speed['worst']} ms) on our laptop, model running {speed['via']}." if speed else ""}
+- **Languages the library has never seen:** {reach(s, 'param2')} right, against {reach(s, 'words')} for word matching.
+- **What did not help:** following the script order does not beat simply taking the last sentence ({pct(s['param2_no_sequence']['calls']['next1'], c['n'])}) at naming the next move. Hearing the whole call does help in telling scams from genuine calls. See "What the sequence step is for".
+- **False alarms:** {len(g['flagged'])} of {g['n']} genuine call stories were questioned or flagged ({flagged}). "Match" means the app was sure, and wrong.
+{f"- **Speed:** a new sentence takes {speed['median']} ms (median, worst {speed['worst']} ms) {via}." if speed else ""}
 
 ## Test 1: can it call the next move?
 
@@ -89,6 +96,14 @@ Each call story is a victim telling us what happened, one event at a time. After
 The library is written in {len(LANGUAGES)} languages: English, Hindi, Tamil, Telugu, Bengali and Marathi. The calls also come in {langs - len(LANGUAGES)} others (Kannada, Malayalam, Gujarati, Punjabi, Urdu, Odia, Assamese, Nepali, and Hindi typed in English letters). This is where a multilingual model should earn its place:
 
 {reach_table(s)}
+
+### What the sequence step is for
+
+We expected the order of events to improve the guess of the next move. On these stories it did not: the last sentence is usually enough, because each one describes a single clear step. What the sequence step does is add up evidence over the call. This is scam against genuine, judged on the whole call or on its last sentence only:
+
+{table(["Judged on", "Separation", "Scam calls missed", "Genuine calls questioned"], [[n, f"{whole[k]['separation']:.3f}", f"{whole[k]['missed']} of {whole[k]['scam']}", f"{whole[k]['false']} of {whole[k]['genuine']}"] for k, n in (("whole", "The whole call"), ("last", "The last sentence only"))])}
+
+It also lets a tap count as a certain step, and lets a sentence that is beside the point be skipped. We have not measured those two separately.
 
 By how much has been heard so far (Agli Chaal, first guess):
 
@@ -102,7 +117,7 @@ Call stories that follow a real reported case (sources are in `eval/calls.yaml`)
 
 Every sentence also has a correct move of its own. With the whole call heard, {pct(c['placed'], c['events'])} of sentences were placed on exactly the right move.
 
-Where it goes wrong: {', '.join(f'{v} times {k}' for k, v in misses.items()) or 'no misses'}. The full list is under `misses` in `eval/results.json`.
+Most misses are steps that this caller skipped: the wanted move is then the second one on the page. Where it goes wrong: {', '.join(f'{v} times {k}' for k, v in misses.items()) or 'no misses'}. The full list is under `misses` in `eval/results.json`.
 
 ## Test 2: does it stay quiet on genuine messages?
 
@@ -122,6 +137,7 @@ These are single messages, while the product is made for a call that unfolds. Ma
 
 - Model: `bharatgenai/Param2-Embedding-1.4B`, 1024 of 2048 dimensions, the default retrieval instruction on user sentences and none on library phrases.
 - Five settings, chosen on the development half of the public data by `eval/tune.py`: {', '.join(f'{k} {v}' for k, v in settings.items())}. The "sure" level allows 2% of genuine development messages and the "maybe" level 8%.
+- We ran the whole test twice. After the first run, the Bengali example on our own page was misread, because people say "current" for electricity and the library had only the formal word. We added four everyday phrases for that one move and ran everything again. We wrote them from that example, not from a test sentence, and we did not change anything to remove the false alarms the first run had shown us.
 - The word-matching baseline went through the same tuning on the same data.
 
 ## What these numbers do not show
@@ -144,7 +160,7 @@ These are single messages, while the product is made for a call that unfolds. Ma
 
 {detection_table(s)}
 
-{len(g['flagged'])} of {g['n']} genuine call stories were questioned or flagged.{f" A new sentence takes {speed['median']} ms on our laptop." if speed else ""} Ranges are 95% intervals.
+{len(g['flagged'])} of {g['n']} genuine call stories were questioned or flagged.{f" A new sentence takes {speed['median']} ms {via}." if speed else ""} Ranges are 95% intervals.
 <!-- results:end -->"""
         text = readme.read_text(encoding="utf8")
         readme.write_text(re.sub(r"<!-- results:start.*?results:end -->", lambda _: block, text, flags=re.S), encoding="utf8", newline="\n")

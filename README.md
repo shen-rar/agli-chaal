@@ -37,14 +37,14 @@ pip install -r requirements.txt
 python -m app.server
 ```
 
-Open <http://localhost:8000>. The seven examples and all the taps work at once, because their Param 2 vectors are saved in this repository.
+Open <http://localhost:8000>. The eight examples and all the taps work at once, because their Param 2 vectors are saved in this repository.
 
 **To type your own sentences**, the app needs to run Param 2 in one of two ways:
 
 | | How |
 | --- | --- |
 | On your machine | Accept the terms on the [model page](https://huggingface.co/bharatgenai/Param2-Embedding-1.4B), run `hf auth login`, then `pip install -r requirements-model.txt`. The first start downloads 3.2 GB. It uses an NVIDIA GPU if there is one, and otherwise the processor. |
-| Through the API | Copy `.env.example` to `.env` and fill in `PARAM2_API_KEY` and `PARAM2_API_BASE`. Never commit that file. |
+| Through the API | Copy `.env.example` to `.env` and fill in `PARAM2_API_KEY`. Never commit that file. This is how we ran it. |
 
 **A two-minute tour:** open `http://localhost:8000/?demo=1&lang=hi`, read the yellow block, press the dark button twice, then change the language at the top. Open "How it worked this out" at the bottom to see Param 2's numbers.
 
@@ -62,12 +62,14 @@ flowchart LR
   F --> G["Written lines and<br/>counter-moves from the library"]
 ```
 
-Embeddings alone answer "which move does this sentence look like?" That is not enough: "he asked for my card number" appears in several scams. So [`app/engine.py`](app/engine.py) scores whole sequences:
+Embeddings alone answer "which move does this sentence look like?" A call is a series of sentences, so [`app/engine.py`](app/engine.py) scores the whole series:
 
 - Each script is a small left-to-right hidden Markov model. The next move is likeliest, skipping ahead costs something, and going back costs a lot.
 - The evidence for each step is Param 2's similarity between your sentence and the phrases for that move.
 - Any sentence may be beside the point ("I was very scared") without breaking the path.
 - A rival explanation competes with all ten scripts: that this is a genuine bank, courier or police call. Below a set level of evidence the app says it found no script.
+
+In our tests this did **not** improve the guess of the next move: the last sentence alone does as well. It does help to tell scam calls from genuine ones, because evidence adds up over the call. [The evaluation](docs/EVALUATION.md) has both results.
 
 This is arithmetic with five settings, all chosen on separate development data. It is not a second AI model. Nothing on the page is generated: every line is written in [`data/`](data) and looked up.
 
@@ -78,7 +80,7 @@ Only [`app/param2.py`](app/param2.py) talks to a model, and the model is always 
 | When | What is sent to Param 2 | Kind | Where |
 | --- | --- | --- | --- |
 | Once, before release | Library phrases and ordinary-call phrases | passage | `scripts/build_vectors.py` |
-| Once, before release | The seven example texts | query | `scripts/build_vectors.py` |
+| Once, before release | The eight example texts | query | `scripts/build_vectors.py` |
 | When the app starts | The word "नमस्ते", to load the model | query | `Param2.warm_up` |
 | When you press "Show the next move" | Your sentences from this call | query | `Engine.similarities` |
 | When we test | Public and simulated test sentences | query | `eval/` |
@@ -89,8 +91,27 @@ We used an AI coding assistant to help write code, the library lines and the tes
 
 ## Results
 
-<!-- results:start -->
-Not measured yet. Run `python eval/run.py`.
+<!-- results:start (written by eval/run.py) -->
+| System | Next move is the one shown | Next move is in the first two | Right script after one sentence |
+| --- | --- | --- | --- |
+| **Agli Chaal (Param 2 + script order)** | 73% (63 to 81) | 91% (84 to 95) | 97% (84 to 99) |
+| Param 2, last sentence only, no script order | 74% (64 to 82) | shows one only | 97% (84 to 99) |
+| Param 2 + script order, English-only library | 69% (59 to 78) | 89% (81 to 94) | 97% (84 to 99) |
+| Word matching (TF-IDF) + script order, no AI | 31% (22 to 41) | 42% (32 to 52) | 52% (35 to 68) |
+
+| Next move right on the first guess | Languages in our library | Languages and spellings not in our library |
+| --- | --- | --- |
+| **Agli Chaal (Param 2 + script order)** | 67% (53 to 79) | 78% (64 to 87) |
+| Word matching + script order, no AI | 52% (38 to 66) | 9% (4 to 21) |
+
+| Test set | System | Separation (1 is perfect, 0.5 is a coin toss) | Scams noticed | Genuine messages questioned | Genuine messages called a scam |
+| --- | --- | --- | --- | --- | --- |
+| SMS-style messages, 14 languages | Agli Chaal | 0.884 | 69% (64 to 74) | 9% (7 to 13) | 2% (1 to 4) |
+| SMS-style messages, 14 languages | Word matching | 0.505 | 29% (24 to 33) | 13% (10 to 16) | 4% (3 to 7) |
+| Look-alike set, 7 writing styles | Agli Chaal | 0.843 | 67% (62 to 71) | 13% (10 to 17) | 4% (3 to 7) |
+| Look-alike set, 7 writing styles | Word matching | 0.764 | 25% (21 to 29) | 4% (3 to 7) | 2% (1 to 4) |
+
+3 of 16 genuine call stories were questioned or flagged. A new sentence takes 1821 ms through the Embeddathon API, network included. Ranges are 95% intervals.
 <!-- results:end -->
 
 The full report, with results by language and what the numbers do not show, is in [docs/EVALUATION.md](docs/EVALUATION.md).
@@ -104,11 +125,13 @@ python eval/run.py                # writes docs/EVALUATION.md and the tables abo
 pytest                            # needs no model
 ```
 
+The evaluation sends about 6,700 short texts to Param 2, so it takes a while. Vectors are remembered in `eval/.cache.npz` and a second run is quick.
+
 ## What is real and what is not
 
 | | |
 | --- | --- |
-| Real | Scam steps, taken from government alerts and news reports (each script lists its sources). Official warnings, copied word for word. Param 2 running on your text. |
+| Real | Scam steps, taken from government alerts and news reports (each script lists its sources). Official warnings, copied word for word. Param 2 reading your text. |
 | Simulated | The callers' exact words, the call stories in `eval/calls.yaml`, and both public test sets, whose authors say they are synthetic. |
 | Not done | No test with real victims, no user study, and no endorsement by I4C, RBI, SEBI or any bank. |
 

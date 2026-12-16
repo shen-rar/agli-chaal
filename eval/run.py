@@ -97,6 +97,21 @@ def call_test(engine, sequence=True):
     return json.loads(json.dumps(r))
 
 
+def whole_call_test(engine):
+    """Scam or genuine: does hearing the whole call beat judging it on its last sentence?"""
+    data = calls()
+    scam = [[t for t, _ in c["events"]] for c in data["scam"]]
+    genuine = [g["events"] for g in data["genuine"]]
+    labels = [True] * len(scam) + [False] * len(genuine)
+    out = {}
+    for name, part in (("whole", lambda x: x), ("last", lambda x: x[-1:])):
+        read = [engine.read([{"text": t} for t in part(x)]) for x in scam + genuine]
+        out[name] = {"separation": auc([o["evidence"] for o in read], labels), "scam": len(scam), "genuine": len(genuine),
+                     "missed": sum(o["status"] == "none" for o, y in zip(read, labels) if y),
+                     "false": sum(o["status"] != "none" for o, y in zip(read, labels) if not y)}
+    return out
+
+
 def main():
     full, english = Library(), Library(["en"])
     param2 = CachedParam2()
@@ -105,7 +120,7 @@ def main():
 
     results = {"settings": settings.__dict__, "systems": {}}
     started = time.perf_counter()
-    results["systems"]["param2"] = {"public": public_test(engine), "calls": call_test(engine)}
+    results["systems"]["param2"] = {"public": public_test(engine), "calls": call_test(engine), "whole_call": whole_call_test(engine)}
     results["systems"]["param2_no_sequence"] = {"calls": call_test(engine, sequence=False)}
     results["systems"]["param2_english_index"] = {"calls": call_test(Engine(english, param2, settings))}
     words = WordMatch([p.text for p in full.phrases])

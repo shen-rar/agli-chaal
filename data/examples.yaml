@@ -11,6 +11,9 @@
   text: "ओएलएक्सवर सोफा विकायला ठेवला. एका माणसाने क्यूआर कोड पाठवला आणि स्कॅन केल्यावर पैसे येतील असं सांगितलं."
 - lang: en
   text: "I was added to a WhatsApp group for share tips. They told me to install their trading app from a link."
+# Not one of the library's languages: shows that Param 2 matches meaning. Two sentences from eval/calls.yaml.
+- lang: ml
+  text: "എന്റെ പേരിൽ അയച്ച കൊറിയറിൽ മയക്കുമരുന്ന് കണ്ടെത്തിയെന്ന് ഒരാൾ വിളിച്ചു പറഞ്ഞു. പോലീസ് ഉദ്യോഗസ്ഥനാണെന്ന് പറഞ്ഞ് മറ്റൊരാൾക്ക് ഫോൺ കൈമാറി."
 - lang: en
   genuine: true
   text: "The bank sent a message that my KYC is due and I should visit my branch with my Aadhaar and PAN."

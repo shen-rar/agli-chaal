@@ -40,8 +40,10 @@ class Library:
                 flat = len(self.moves)
                 self.moves.append((s, m))
                 self.phrases += [Phrase(t, lang, flat) for lang, t in move["say"].items() if lang in keep]
-                if "en" in keep:
-                    self.phrases += [Phrase(t, "en", flat) for t in move["told"]]
+                for t in move["told"]:  # mostly English, with a few everyday phrases in Indian scripts
+                    lang = "xx" if any("\u0600" <= c <= "\u0dff" for c in t) else "en"
+                    if lang in keep or keep is LANGUAGES:
+                        self.phrases.append(Phrase(t, lang, flat))
             self.spans.append((first, len(self.moves)))
         self.phrases += [Phrase(t, "", -1) for t in _yaml("ordinary.yaml")]
 
