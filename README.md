@@ -43,7 +43,7 @@ Open <http://localhost:8000>. The eight examples and all the taps work at once, 
 
 | | How |
 | --- | --- |
-| On your machine | Accept the terms on the [model page](https://huggingface.co/bharatgenai/Param2-Embedding-1.4B), run `hf auth login`, then `pip install -r requirements-model.txt`. The first start downloads 3.2 GB. It uses an NVIDIA GPU if there is one, and otherwise the processor. |
+| On your machine | Accept the terms on the [model page](https://huggingface.co/bharatgenai/Param2-Embedding-1.4B), run `hf auth login`, then `pip install -r requirements-model.txt`. The first start downloads 3.2 GB. It uses an NVIDIA GPU if there is one, and otherwise the processor. **We have not tested this way yet:** we were still waiting for access to the weights. |
 | Through the API | Copy `.env.example` to `.env` and fill in `PARAM2_API_KEY`. Never commit that file. This is how we ran it. |
 
 **A two-minute tour:** open `http://localhost:8000/?demo=1&lang=hi`, read the yellow block, press the dark button twice, then change the language at the top. Open "How it worked this out" at the bottom to see Param 2's numbers.
