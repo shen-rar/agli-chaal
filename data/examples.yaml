@@ -1,0 +1,16 @@
+# One-tap examples on the first screen. Their vectors are saved, so they work without the model running.
+- lang: hi
+  text: "कूरियर कंपनी से फ़ोन आया कि मेरे नाम के पार्सल में नशीली दवाएँ मिली हैं। फिर उन्होंने मेरी बात एक सीबीआई अफ़सर से करवाई।"
+- lang: ta
+  text: "போன் செய்தவர் உங்கள் மகன் போலீஸ் காவலில் இருக்கிறான் என்றார். பின்னால் ஒரு பையன் அழும் சத்தம் கேட்டது."
+- lang: te
+  text: "వాట్సాప్‌లో పార్ట్ టైమ్ పని ఇస్తామన్నారు. మూడు యూట్యూబ్ వీడియోలు లైక్ చేస్తే 150 రూపాయలు నిజంగానే వచ్చాయి."
+- lang: bn
+  text: "মেসেজ এসেছে আজ রাতে কারেন্ট কেটে দেবে, একটা নম্বরে ফোন করতে বলছে।"
+- lang: mr
+  text: "ओएलएक्सवर सोफा विकायला ठेवला. एका माणसाने क्यूआर कोड पाठवला आणि स्कॅन केल्यावर पैसे येतील असं सांगितलं."
+- lang: en
+  text: "I was added to a WhatsApp group for share tips. They told me to install their trading app from a link."
+- lang: en
+  genuine: true
+  text: "The bank sent a message that my KYC is due and I should visit my branch with my Aadhaar and PAN."

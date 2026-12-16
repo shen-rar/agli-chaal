@@ -1,0 +1,6 @@
+# Adds what is needed to run the Param 2 open weights on this machine (about 3.2 GB to download).
+# With an NVIDIA GPU, install torch from https://pytorch.org first.
+-r requirements.txt
+torch>=2.5
+transformers>=4.57
+safetensors>=0.4

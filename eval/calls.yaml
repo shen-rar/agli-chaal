@@ -1,0 +1,190 @@
+# Call stories used only for testing. Nothing here is in the product's index.
+#
+# scam calls: `events` is what the person would tell us, in order, with the move each one is.
+#   reported: the news report whose sequence of steps the story follows. The wording is ours.
+#   No `reported`: an illustrative story written for this test.
+# genuine calls: real organisations behaving normally. The right answer is "no known script".
+#
+# Wording was written with AI help and has not been checked by native speakers.
+
+scam:
+  - {id: arrest-mumbai, lang: hi, script: arrest, reported: "https://www.deccanchronicle.com/news/crime/elderly-woman-kept-under-digital-arrest-loses-rs-380-crore-1841975", events: [
+      ["व्हाट्सऐप पर एक आदमी बोला कि मैंने ताइवान जो पैकेट भेजा था उसमें एमडीएमए और पाँच पासपोर्ट निकले", hook],
+      ["फिर मुंबई पुलिस के किसी साहब से बात कराई, बोले मेरा आधार हवाला के मामले में आया है", handover],
+      ["मुझसे स्काइप डाउनलोड करवाया और कहा कैमरे के सामने से हटना नहीं", video],
+      ["कहा कि यह बात किसी को बताना मत", secrecy],
+      ["एक आईपीएस अफ़सर ने मेरे बैंक खातों का ब्योरा माँगा", assets],
+      ["अब कह रहे हैं सारा पैसा उनके दिए खाते में डाल दो, निर्दोष निकली तो लौटा देंगे", transfer],
+      ["पैसा वापस माँगा तो टैक्स भरने को कह रहे हैं", more]]}
+  - {id: arrest-hyderabad, lang: te, script: arrest, reported: "https://thelogicalindian.com/71-year-old-hyderabad-man-loses-%E2%82%B91-92-crore-in-digital-arrest-scam-three-held-main-accused-absconding/", events: [
+      ["నా ఆధార్‌తో ముంబైలో ఎవరో బ్యాంకు ఖాతా తెరిచి నేరాలకు వాడారని ఫోన్‌లో చెప్పారు", handover],
+      ["రోజంతా వీడియో కాల్‌లోనే ఉండమన్నారు, కదలనివ్వలేదు", video],
+      ["ఢిల్లీ క్రైమ్ బ్రాంచ్ ఎఫ్‌ఐఆర్ కాపీ చూపించి జైలుకు పంపుతామన్నారు", warrant],
+      ["బంధువులకు ఈ విషయం తెలియకూడదని బెదిరించారు", secrecy],
+      ["నా పొదుపు మొత్తాన్ని వేరే ఖాతాలకు పంపమంటున్నారు", transfer]]}
+  - {id: arrest-delhi, lang: en, script: arrest, reported: "https://www.deccanchronicle.com/nation/retired-scientist-loses-rs125-cr-to-digital-arrest-scam-11-held-1995465", events: [
+      ["Men claiming to be from Delhi Police and the anti terror squad rang me and said my identity card was misused for laundering", handover],
+      ["They kept watching me through the phone camera all day and controlled where I went", video],
+      ["They wanted to know which banks I use and the balance in each", assets],
+      ["They are pushing me to do an RTGS so the funds can be verified", transfer]]}
+  - {id: arrest-ta, lang: ta, script: arrest, events: [
+      ["என் சிம் கார்டிலிருந்து தவறான செய்திகள் போயிருக்கிறது, எண்ணை முடக்கப் போகிறோம் என்று டிராயிலிருந்து அழைப்பு வந்தது", hook],
+      ["பிறகு ஒரு சிபிஐ அதிகாரி பேசினார், என் மீது கருப்புப் பண வழக்கு உள்ளது என்றார்", handover],
+      ["சீருடையில் இருந்தவர் வாட்ஸ்அப் வீடியோவில் வந்து அறையில் தனியாக இருக்கச் சொன்னார்", video],
+      ["நீதிமன்ற முத்திரையுள்ள கடிதத்தைக் காட்டி கைது செய்வதாகச் சொன்னார்", warrant],
+      ["மனைவியிடம்கூட இதைப் பற்றி பேசக்கூடாது என்றார்", secrecy],
+      ["எஃப்டியை உடைத்து அரசு கணக்கிற்கு மாற்றச் சொல்கிறார்கள்", transfer]]}
+  - {id: arrest-ml, lang: ml, script: arrest, events: [
+      ["എന്റെ പേരിൽ അയച്ച കൊറിയറിൽ മയക്കുമരുന്ന് കണ്ടെത്തിയെന്ന് ഒരാൾ വിളിച്ചു പറഞ്ഞു", hook],
+      ["പോലീസ് ഉദ്യോഗസ്ഥനാണെന്ന് പറഞ്ഞ് മറ്റൊരാൾക്ക് ഫോൺ കൈമാറി", handover],
+      ["വീഡിയോ കോളിൽ നിന്ന് മാറരുതെന്ന് പറഞ്ഞു", video],
+      ["വീട്ടിലുള്ള ആരോടും ഇത് പറയരുതെന്ന് പറഞ്ഞു", secrecy],
+      ["പരിശോധനയ്ക്കായി പണം മുഴുവൻ ഒരു അക്കൗണ്ടിലേക്ക് അയക്കാൻ പറയുന്നു", transfer]]}
+  - {id: arrest-kn, lang: kn, script: arrest, events: [
+      ["ನನ್ನ ಹೆಸರಿನ ಪಾರ್ಸೆಲ್‌ನಲ್ಲಿ ಡ್ರಗ್ಸ್ ಸಿಕ್ಕಿದೆ ಎಂದು ಫೋನ್ ಬಂತು", hook],
+      ["ಸಿಬಿಐ ಅಧಿಕಾರಿ ಎಂದು ಹೇಳಿಕೊಂಡವರಿಗೆ ಕರೆ ವರ್ಗಾಯಿಸಿದರು", handover],
+      ["ನನ್ನ ಹೆಸರಿನಲ್ಲಿರುವ ಬಂಧನ ವಾರಂಟ್ ಕಳುಹಿಸಿದರು", warrant],
+      ["ಬ್ಯಾಂಕಿನಲ್ಲಿ ಎಷ್ಟು ಹಣ ಇದೆ ಎಂದು ಕೇಳಿದರು", assets],
+      ["ಹಣವನ್ನು ಆರ್‌ಬಿಐ ಖಾತೆಗೆ ವರ್ಗಾಯಿಸಲು ಹೇಳುತ್ತಿದ್ದಾರೆ", transfer]]}
+
+  - {id: family-pa, lang: pa, script: family, events: [
+      ["ਥਾਣੇ ਤੋਂ ਫ਼ੋਨ ਆਇਆ ਕਿ ਮੇਰਾ ਪੁੱਤਰ ਕਿਸੇ ਕੇਸ ਵਿੱਚ ਫੜਿਆ ਗਿਆ ਹੈ", hook],
+      ["ਪਿੱਛੋਂ ਮੁੰਡੇ ਦੇ ਰੋਣ ਦੀ ਆਵਾਜ਼ ਸੁਣਾਈ ਕਿ ਪਾਪਾ ਬਚਾ ਲਓ", voice],
+      ["ਕਹਿੰਦੇ ਫ਼ੋਨ ਨਾ ਕੱਟਿਓ ਤੇ ਕਿਸੇ ਹੋਰ ਨੂੰ ਫ਼ੋਨ ਨਾ ਕਰਿਓ", isolate],
+      ["ਹੁਣ ਚਾਲੀ ਹਜ਼ਾਰ ਮੰਗ ਰਹੇ ਹਨ ਛੱਡਣ ਲਈ", pay]]}
+  - {id: family-ur, lang: ur, script: family, events: [
+      ["کسی نے فون پر کہا کہ آپ کی بیٹی کا ایکسیڈنٹ ہو گیا ہے اور وہ ہسپتال میں ہے", hook],
+      ["کہا کہ کسی اور کو فون کرنے میں وقت ضائع نہ کریں، لائن پر رہیں", isolate],
+      ["آپریشن کے لیے فوراً پیسے بھیجنے کو کہہ رہے ہیں", pay],
+      ["پیسے بھیجے تو اب اور مانگ رہے ہیں", more]]}
+  - {id: family-hinglish, lang: hi-Latn, script: family, events: [
+      ["Police station se call aaya ki aapka bhatija galat kaam mein pakda gaya hai", hook],
+      ["Unhone rone ki awaaz sunayi jaise wahi bol raha ho", voice],
+      ["Bola case rafa dafa karna hai to abhi GPay karo", pay]]}
+
+  - {id: kyc-gu, lang: gu, script: kyc, events: [
+      ["મેસેજ આવ્યો કે પાન લિંક નથી એટલે આજે ખાતું ફ્રીઝ થઈ જશે", hook],
+      ["વોટ્સએપ પર એક ફાઇલ મોકલી અને કહ્યું કે આ એપ ફોનમાં નાખો", link],
+      ["એટીએમ કાર્ડનો નંબર અને પાછળના આંકડા માંગ્યા", card],
+      ["હવે ફોનમાં આવેલો કોડ બોલવા કહે છે", otp]]}
+  - {id: kyc-hinglish, lang: hi-Latn, script: kyc, events: [
+      ["SBI se bol raha hoon bola, KYC nahi hua to account band ho jayega aaj", hook],
+      ["Debit card ka poora number aur expiry maang raha tha", card],
+      ["Phir bola jo code aaya hai wo batao", otp],
+      ["Ab keh raha hai pehla wala galat tha, dusra code batao", again]]}
+  - {id: kyc-as, lang: as, script: kyc, events: [
+      ["বেংকৰ পৰা বুলি ফোন কৰি ক'লে মোৰ একাউণ্ট আজি বন্ধ হৈ যাব", hook],
+      ["এটা লিংক পঠাই তাত তথ্য ভৰাবলৈ ক'লে", link],
+      ["এতিয়া মোবাইলত অহা অ'টিপিটো বিচাৰিছে", otp]]}
+
+  - {id: power-mr, lang: mr, script: power, events: [
+      ["आज रात्री लाईट बंद करणार असा मेसेज आला, खाली एक मोबाईल नंबर दिला होता", hook],
+      ["फोन केल्यावर तो म्हणाला मी महावितरणचा साहेब, तुमचं पेमेंट दिसत नाही", officer],
+      ["एनीडेस्क डाउनलोड करून त्यातला नंबर विचारला", remote],
+      ["फक्त दहा रुपये पाठवून बघा म्हणाला", token]]}
+  - {id: power-bn, lang: bn, script: power, events: [
+      ["লাইন কেটে দেওয়া হবে বলে এসএমএস এল, বিল নাকি বাকি", hook],
+      ["ফোনে একজন বলল সে ইলেকট্রিক অফিস থেকে বলছে, কম্পিউটারে আমার টাকা ওঠেনি", officer],
+      ["কুইকসাপোর্ট নামে একটা অ্যাপ নামাতে বলল", remote],
+      ["এখন পিন আর ওটিপি চাইছে", pin]]}
+  - {id: power-or, lang: or, script: power, events: [
+      ["ଆଜି ରାତିରେ ବିଜୁଳି କାଟି ଦିଆଯିବ ବୋଲି ମେସେଜ୍ ଆସିଲା", hook],
+      ["ଫୋନ୍ କରିବାରୁ ସେ କହିଲା ବିଲ୍ ସିଷ୍ଟମରେ ଅପଡେଟ୍ ହୋଇନାହିଁ", officer],
+      ["ଗୋଟିଏ ଆପ୍ ଡାଉନଲୋଡ୍ କରି କୋଡ୍ ଦେବାକୁ କହୁଛି", remote]]}
+
+  - {id: upi-hi, lang: hi, script: upi, events: [
+      ["पुराना फ़्रिज बेचने का विज्ञापन डाला था, एक फ़ौजी ने बिना देखे दाम मान लिया", hook],
+      ["उसने कोड भेजा है कि इसे स्कैन करो तो रकम आ जाएगी", request],
+      ["बोला पिन डालते ही पैसा मिल जाएगा", pin],
+      ["उलटा मेरे पैसे कट गए, अब दोबारा करने को कह रहा है", again]]}
+  - {id: upi-ta, lang: ta, script: upi, events: [
+      ["பழைய பைக்கை விற்க விளம்பரம் போட்டேன், ராணுவத்தில் இருப்பதாகச் சொன்னவர் உடனே வாங்க ஒப்புக்கொண்டார்", hook],
+      ["பணம் வாங்க இந்தக் கோரிக்கையை ஏற்றுக்கொள்ளுங்கள் என்று அனுப்பினார்", request],
+      ["ரகசிய எண்ணைப் போட்டால் தொகை வரும் என்கிறார்", pin]]}
+  - {id: upi-ml, lang: ml, script: upi, events: [
+      ["പഴയ സോഫ വിൽക്കാൻ ഇട്ടപ്പോൾ ഒരു പട്ടാളക്കാരൻ കാണാതെ തന്നെ വാങ്ങാമെന്ന് പറഞ്ഞു", hook],
+      ["ക്യുആർ കോഡ് അയച്ചിട്ട് സ്കാൻ ചെയ്താൽ പണം കിട്ടുമെന്ന് പറഞ്ഞു", request],
+      ["യുപിഐ പിൻ അടിക്കാൻ പറയുന്നു", pin]]}
+
+  - {id: job-sukumar, lang: te, script: job, reported: "https://www.thequint.com/quintlab/how-to-identify-tackle-online-job-scams-frauds-guide-social-media/scamguard-interactive-guides-to-tackle-online-scams-and-frauds/online-job-scams/index.html", events: [
+      ["తెలియని నంబర్ నుంచి సోషల్ మీడియాలో పార్ట్ టైమ్ పని ఉందని వాట్సాప్ వచ్చింది", hook],
+      ["ముందుగా ఐదు వేలు కట్టి చేరమన్నారు, లాభంతో తిరిగి ఇస్తామన్నారు", prepaid],
+      ["ఇంకా టాస్క్‌లు పూర్తి చేయాలంటే మరింత డబ్బు పెట్టమంటున్నారు", bigger]]}
+  - {id: job-script, lang: en, script: job, reported: "https://righttoinformation.wiki/telegram-part-time-job-scam-india", events: [
+      ["A stranger on Instagram promised several thousand a day for easy online tasks from home", hook],
+      ["A receptionist had me like a few YouTube clips and sent 120 rupees by UPI", trial],
+      ["Now a manager wants an upfront deposit for a VIP combo batch with 30 percent return", prepaid],
+      ["The dashboard says my balance is locked until I pay tax", tax]]}
+  - {id: job-hinglish, lang: hi-Latn, script: job, events: [
+      ["WhatsApp pe ladki ne bola Google map pe rating dene ka kaam hai, roz paise milenge", hook],
+      ["Teen hotel ko 5 star diya aur 150 rupaye sach mein aa gaye", trial],
+      ["Phir Telegram wale group mein daal diya jahan sab apni kamai dikhate hain", group],
+      ["Ab bol rahe hain 2000 jama karo tab agla kaam milega", prepaid]]}
+  - {id: job-kn, lang: kn, script: job, events: [
+      ["ಮನೆಯಲ್ಲೇ ಕುಳಿತು ದಿನಕ್ಕೆ ಸಾವಿರಾರು ರೂಪಾಯಿ ಗಳಿಸಬಹುದು ಎಂದು ಮೆಸೇಜ್ ಬಂತು", hook],
+      ["ವಿಡಿಯೋ ಲೈಕ್ ಮಾಡಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಕಳಿಸಿದರೆ ಸ್ವಲ್ಪ ಹಣ ಕೊಟ್ಟರು", trial],
+      ["ಟೆಲಿಗ್ರಾಮ್ ಗುಂಪಿಗೆ ಸೇರಿಸಿದರು", group],
+      ["ಈಗ ಮೊದಲು ಹಣ ಹಾಕಿ, ಹೆಚ್ಚು ವಾಪಸ್ ಸಿಗುತ್ತದೆ ಎನ್ನುತ್ತಿದ್ದಾರೆ", prepaid]]}
+
+  - {id: invest-scientist, lang: mr, script: invest, reported: "https://openthemagazine.com/india/fake-profits-real-losses-the-new-investment-fraud-sweeping-whatsapp-and-telegram-groups", events: [
+      ["मला एका अनोळखी व्हॉट्सॲप ग्रुपमध्ये घेतलं, तिथे गुंतवणुकीचे तज्ज्ञ मोठा फायदा होईल सांगतात", hook],
+      ["प्ले स्टोअरवर नसलेलं शेअर बाजाराचं ॲप खासगी लिंकवरून घ्यायला लावलं", app],
+      ["ॲपमध्ये भरपूर फायदा दिसतोय म्हणून अजून पैसे टाकायला सांगतात", profit],
+      ["पैसे काढायला गेलो तर आधी कर भरा म्हणतात", tax]]}
+  - {id: invest-gu, lang: gu, script: invest, events: [
+      ["શેરબજારની ટિપ્સ આપતા ગ્રુપમાં મને ઉમેરી દીધો", hook],
+      ["બધા પોતાના નફાના ફોટા મૂકે છે", proof],
+      ["એક લિંક આપી કે આ એપમાં ખાતું ખોલો, આઈપીઓ સસ્તામાં મળશે", app],
+      ["એપમાં રકમ બમણી દેખાય છે, હવે મોટી રકમ નાખવા કહે છે", profit]]}
+  - {id: invest-bn, lang: bn, script: invest, events: [
+      ["টেলিগ্রামে একটা চ্যানেলে রোজ কোন শেয়ার কিনতে হবে বলে দেয়", hook],
+      ["ওদের নিজেদের অ্যাপে টাকা রাখতে বলল, লিংক পাঠিয়েছে", app],
+      ["টাকা তুলতে গেলে বলছে আগে কর জমা দিতে হবে", tax],
+      ["এখন অ্যাকাউন্টটাই খুলছে না, জামানত চাইছে", frozen]]}
+
+  - {id: loan-te, lang: te, script: loan, events: [
+      ["ఐదు నిమిషాల్లో అప్పు ఇస్తామని, కాగితాలు వద్దని ప్రకటన చూశాను", hook],
+      ["యాప్ నా ఫోన్‌బుక్, గ్యాలరీ చూడటానికి అనుమతి అడిగింది", permissions],
+      ["తీసుకున్న దానికి రెండింతలు ఈరోజే కట్టమని తిడుతున్నారు", demand],
+      ["మార్ఫింగ్ చేసిన ఫోటోలు స్నేహితులకు పంపుతామని బెదిరిస్తున్నారు", photos]]}
+  - {id: loan-hi, lang: hi, script: loan, events: [
+      ["मैसेज आया कि बिना गारंटी पाँच लाख का कर्ज़ पास हो गया है", hook],
+      ["कहते हैं पहले फ़ाइल चार्ज और बीमा के पैसे जमा करो, तब रकम आएगी", fee]]}
+
+  - {id: lottery-ur, lang: ur, script: lottery, events: [
+      ["میسج آیا کہ میرے نمبر پر پچیس لاکھ کا انعام نکلا ہے", hook],
+      ["کہا کہ واٹس ایپ پر منیجر صاحب سے بات کریں", manager],
+      ["بینک اکاؤنٹ نمبر اور آدھار کی تصویر مانگی", details],
+      ["اب انعام لینے کے لیے رجسٹریشن کے پیسے مانگ رہے ہیں", fee]]}
+  - {id: lottery-ne, lang: ne, script: lottery, events: [
+      ["मेरो नम्बरले लटरीमा ठूलो रकम जित्यो भनेर फोन आयो", hook],
+      ["बैंक खाताको विवरण र परिचयपत्रको फोटो पठाउन भने", details],
+      ["पुरस्कार पाउन पहिले दर्ता शुल्क तिर्नुपर्छ रे", fee],
+      ["एक पटक तिरेपछि फेरि जीएसटी मागिरहेका छन्", more]]}
+
+  - {id: parcel-en, lang: en, script: parcel, events: [
+      ["India Post texted that my package is stuck as the house number is missing", hook],
+      ["There is a website where I must pay a tiny redelivery charge", fee],
+      ["It is asking for my credit card and the code sent to my phone", card]]}
+  - {id: parcel-pa, lang: pa, script: parcel, events: [
+      ["ਮੈਸੇਜ ਆਇਆ ਕਿ ਗਲਤ ਪਤੇ ਕਰਕੇ ਪਾਰਸਲ ਵਾਪਸ ਜਾ ਰਿਹਾ ਹੈ", hook],
+      ["ਲਿੰਕ ਤੇ ਜਾ ਕੇ ਪੱਚੀ ਰੁਪਏ ਭਰਨ ਨੂੰ ਕਿਹਾ", fee],
+      ["ਹੁਣ ਕਾਰਡ ਦੀ ਜਾਣਕਾਰੀ ਮੰਗ ਰਹੇ ਹਨ", card]]}
+
+genuine:
+  - {id: g-passport, lang: hi, events: ["थाने से फ़ोन आया कि पासपोर्ट की जाँच के लिए कल सिपाही घर आएगा", "कहा कि आधार और बिजली का बिल तैयार रखना"]}
+  - {id: g-bank-branch, lang: en, events: ["My bank called about my KYC", "They said I should come to the branch with my documents and not share anything on the phone"]}
+  - {id: g-courier, lang: ta, events: ["கூரியர் பையன் போன் செய்து வீட்டில் இருக்கிறீர்களா என்று கேட்டான்", "பார்சலை வாசலில் கொடுத்துவிட்டுப் போனான்"]}
+  - {id: g-power, lang: te, events: ["రేపు మా వీధిలో మరమ్మతుల కోసం కరెంట్ ఉండదని విద్యుత్ శాఖ మెసేజ్ పంపింది"]}
+  - {id: g-bill, lang: bn, events: ["বিদ্যুতের বিল এসেছে, শেষ তারিখ কুড়ি তারিখ", "আমি অফিসের অ্যাপে গিয়ে জমা দিয়ে দিলাম"]}
+  - {id: g-job, lang: mr, events: ["कंपनीच्या एचआरने मुलाखतीसाठी सोमवारी ऑफिसला बोलावलं आहे", "येताना मूळ प्रमाणपत्रं आणायला सांगितली"]}
+  - {id: g-son, lang: gu, events: ["દીકરાનો ફોન આવ્યો કે ટ્રેન મોડી છે", "સ્ટેશને લેવા આવવાનું કહ્યું"]}
+  - {id: g-emi, lang: hi-Latn, events: ["Bank ka message aaya ki paanch tareekh ko EMI kategi", "Account mein balance rakhne ko bola hai"]}
+  - {id: g-hospital, lang: ml, events: ["ആശുപത്രിയിൽ നിന്ന് നാളത്തെ അപ്പോയിന്റ്മെന്റ് ഓർമ്മിപ്പിക്കാൻ വിളിച്ചു"]}
+  - {id: g-otp, lang: kn, events: ["ನಾನು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಪಾವತಿ ಮಾಡುವಾಗ ಒಟಿಪಿ ಬಂತು, ಯಾರಿಗೂ ಹೇಳಬೇಡಿ ಎಂದು ಬರೆದಿತ್ತು"]}
+  - {id: g-sale, lang: pa, events: ["ਗੁਆਂਢੀ ਨੇ ਮੇਰਾ ਪੁਰਾਣਾ ਸਕੂਟਰ ਵੇਖ ਕੇ ਖਰੀਦ ਲਿਆ", "ਉਸਨੇ ਨਕਦ ਪੈਸੇ ਦਿੱਤੇ"]}
+  - {id: g-mf, lang: en, events: ["My mutual fund company emailed the yearly statement", "My SIP went through this month as usual"]}
+  - {id: g-fees, lang: or, events: ["ସ୍କୁଲରୁ ଫୋନ୍ ଆସିଲା ଯେ ଫି ଜମା ଶେଷ ତାରିଖ ଦଶ", "ସ୍କୁଲ ଅଫିସରେ ଜମା କରିବାକୁ କହିଲେ"]}
+  - {id: g-wallet, lang: ur, events: ["پولیس اسٹیشن سے فون آیا کہ میرا کھویا ہوا پرس مل گیا ہے", "کہا کہ شناختی کارڈ لے کر تھانے آ جائیں"]}
+  - {id: g-refund, lang: en, events: ["The shopping site said my refund was sent back to my bank", "I did not have to do anything"]}
+  - {id: g-chat, lang: as, events: ["কাইলৈ বিয়াঘৰলৈ যাম, সাজু হৈ থাকিবা"]}

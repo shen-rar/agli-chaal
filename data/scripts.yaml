@@ -1,0 +1,671 @@
+# Scam scripts. Each move = one thing the caller does next.
+#   say  : a typical line, shown to the user and indexed
+#   told : how a victim tends to describe the same move (English, indexed only)
+#   do   : key into counter_moves.yaml
+- id: arrest
+  notice: mha_digital_arrest
+  basis:
+    - {title: "MHA alert on digital arrest, 14 May 2024", url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2020570"}
+    - {title: "Mumbai woman, 77, loses Rs 3.8 crore (PTI, Nov 2024)", url: "https://www.deccanchronicle.com/news/crime/elderly-woman-kept-under-digital-arrest-loses-rs-380-crore-1841975"}
+  name: {en: "Digital arrest", hi: "डिजिटल अरेस्ट", ta: "டிஜிட்டல் கைது", te: "డిజిటల్ అరెస్ట్", bn: "ডিজিটাল অ্যারেস্ট", mr: "डिजिटल अटक"}
+  moves:
+    - id: hook
+      do: hang_up
+      say:
+        en: "A parcel in your name was caught with drugs and fake passports."
+        hi: "आपके नाम का एक पार्सल पकड़ा गया है, उसमें ड्रग्स और नकली पासपोर्ट हैं।"
+        ta: "உங்கள் பெயரில் வந்த பார்சலில் போதைப்பொருளும் போலி பாஸ்போர்ட்டும் பிடிபட்டுள்ளன."
+        te: "మీ పేరు మీద వచ్చిన పార్సిల్‌లో డ్రగ్స్, నకిలీ పాస్‌పోర్ట్‌లు దొరికాయి."
+        bn: "আপনার নামে একটা পার্সেল ধরা পড়েছে, তাতে মাদক আর জাল পাসপোর্ট আছে।"
+        mr: "तुमच्या नावाचं एक पार्सल पकडलं आहे, त्यात ड्रग्ज आणि बनावट पासपोर्ट आहेत."
+      told:
+        - "They said illegal items were found in a courier sent using my Aadhaar."
+        - "A recorded call from the telecom department said my phone number will be disconnected because of illegal activity."
+        - "Someone used my SIM card to send obscene messages, the caller said."
+    - id: handover
+      do: hang_up
+      say:
+        en: "I am connecting you to a police officer. Your Aadhaar is linked to a money laundering case."
+        hi: "मैं आपकी बात पुलिस अफ़सर से करवा रहा हूँ। आपका आधार मनी लॉन्ड्रिंग केस से जुड़ा है।"
+        ta: "உங்களை போலீஸ் அதிகாரியுடன் இணைக்கிறேன். உங்கள் ஆதார் பண மோசடி வழக்கில் தொடர்புடையது."
+        te: "మిమ్మల్ని పోలీస్ అధికారితో కలుపుతున్నాను. మీ ఆధార్ మనీ లాండరింగ్ కేసుతో ముడిపడి ఉంది."
+        bn: "আপনাকে পুলিশ অফিসারের সঙ্গে কথা বলাচ্ছি। আপনার আধার মানি লন্ডারিং মামলায় জড়িয়ে আছে।"
+        mr: "मी तुम्हाला पोलीस अधिकाऱ्यांशी जोडतो. तुमचं आधार मनी लाँडरिंग प्रकरणाशी जोडलेलं आहे."
+      told:
+        - "The call was transferred to a man who said he is a CBI officer."
+        - "He said a bank account opened with my Aadhaar was used for crime."
+    - id: video
+      do: no_video
+      say:
+        en: "Join this video call now. Keep your camera on and do not leave the room."
+        hi: "अभी वीडियो कॉल पर आइए। कैमरा चालू रखिए और कमरे से बाहर मत जाइए।"
+        ta: "இப்போதே வீடியோ காலில் வாருங்கள். கேமராவை அணைக்காதீர்கள், அறையை விட்டு வெளியே போகாதீர்கள்."
+        te: "ఇప్పుడే వీడియో కాల్‌లోకి రండి. కెమెరా ఆన్‌లోనే ఉంచండి, గది దాటి బయటకు వెళ్లకండి."
+        bn: "এখনই ভিডিও কলে আসুন। ক্যামেরা চালু রাখুন, ঘর থেকে বেরোবেন না।"
+        mr: "आत्ताच व्हिडिओ कॉलवर या. कॅमेरा चालू ठेवा आणि खोलीबाहेर जाऊ नका."
+      told:
+        - "They made me install Skype and a man in police uniform appeared."
+        - "I was told to stay in front of the camera the whole night."
+    - id: warrant
+      do: no_video
+      say:
+        en: "Look, this is the arrest warrant in your name. You are under digital arrest."
+        hi: "देखिए, यह आपके नाम का गिरफ़्तारी वारंट है। आप डिजिटल अरेस्ट में हैं।"
+        ta: "பாருங்கள், இது உங்கள் பெயரில் உள்ள கைது வாரண்ட். நீங்கள் டிஜிட்டல் கைதில் இருக்கிறீர்கள்."
+        te: "చూడండి, ఇది మీ పేరు మీద ఉన్న అరెస్ట్ వారెంట్. మీరు డిజిటల్ అరెస్ట్‌లో ఉన్నారు."
+        bn: "দেখুন, এটা আপনার নামে গ্রেপ্তারি পরোয়ানা। আপনি ডিজিটাল অ্যারেস্টে আছেন।"
+        mr: "बघा, हे तुमच्या नावाचं अटक वॉरंट आहे. तुम्ही डिजिटल अटकेत आहात."
+      told:
+        - "They sent a court letter with a stamp and signature on WhatsApp saying I will be arrested."
+        - "He showed me an FIR copy and threatened jail."
+    - id: secrecy
+      do: tell_family
+      say:
+        en: "This is a secret case. Do not tell your family or anyone else."
+        hi: "यह गोपनीय केस है। परिवार को या किसी और को कुछ मत बताइए।"
+        ta: "இது ரகசிய வழக்கு. குடும்பத்தினரிடமோ வேறு யாரிடமோ சொல்லாதீர்கள்."
+        te: "ఇది రహస్య కేసు. మీ కుటుంబానికి గానీ మరెవరికీ గానీ చెప్పకండి."
+        bn: "এটা গোপন মামলা। বাড়ির লোককে বা অন্য কাউকে কিছু বলবেন না।"
+        mr: "हे गुप्त प्रकरण आहे. घरच्यांना किंवा कुणालाही काही सांगू नका."
+      told:
+        - "They warned me not to speak about this to my wife or children."
+        - "He said if I tell anyone, they will be arrested too."
+    - id: assets
+      do: no_details
+      say:
+        en: "Tell us how much money you have in your bank accounts and fixed deposits."
+        hi: "बताइए, आपके बैंक खातों और एफ़डी में कितना पैसा है।"
+        ta: "உங்கள் வங்கிக் கணக்குகளிலும் வைப்பு நிதியிலும் எவ்வளவு பணம் இருக்கிறது என்று சொல்லுங்கள்."
+        te: "మీ బ్యాంకు ఖాతాల్లో, ఫిక్స్‌డ్ డిపాజిట్లలో ఎంత డబ్బు ఉందో చెప్పండి."
+        bn: "আপনার ব্যাঙ্ক অ্যাকাউন্ট আর ফিক্সড ডিপোজিটে কত টাকা আছে বলুন।"
+        mr: "तुमच्या बँक खात्यांत आणि एफडीमध्ये किती पैसे आहेत ते सांगा."
+      told:
+        - "The officer asked for details of all my savings and investments."
+        - "He wanted my account numbers to check if the money is legal."
+    - id: transfer
+      do: no_money
+      say:
+        en: "Transfer the money to this RBI account for checking. It will come back if you are innocent."
+        hi: "जाँच के लिए पैसा इस आरबीआई खाते में भेजिए। आप बेकसूर निकले तो वापस मिल जाएगा।"
+        ta: "சரிபார்ப்புக்காக பணத்தை இந்த ஆர்பிஐ கணக்கிற்கு அனுப்புங்கள். நீங்கள் நிரபராதி என்றால் திரும்பக் கிடைக்கும்."
+        te: "తనిఖీ కోసం డబ్బును ఈ ఆర్‌బీఐ ఖాతాకు పంపండి. మీరు నిర్దోషి అయితే తిరిగి వస్తుంది."
+        bn: "যাচাইয়ের জন্য টাকাটা এই আরবিআই অ্যাকাউন্টে পাঠান। আপনি নির্দোষ হলে ফেরত পাবেন।"
+        mr: "तपासणीसाठी पैसे या आरबीआय खात्यात पाठवा. तुम्ही निर्दोष असाल तर परत मिळतील."
+      told:
+        - "I was told to move my savings to a safe government account for verification."
+        - "They asked me to break my fixed deposit and send it by RTGS."
+    - id: more
+      do: stop_report
+      say:
+        en: "Pay a clearance fee now, only then your money will be released."
+        hi: "अब क्लियरेंस फ़ीस भरिए, तभी आपका पैसा छूटेगा।"
+        ta: "இப்போது அனுமதிக் கட்டணம் செலுத்துங்கள், அப்போதுதான் உங்கள் பணம் விடுவிக்கப்படும்."
+        te: "ఇప్పుడు క్లియరెన్స్ ఫీజు కట్టండి, అప్పుడే మీ డబ్బు విడుదల అవుతుంది."
+        bn: "এখন ক্লিয়ারেন্স ফি দিন, তবেই আপনার টাকা ছাড়া হবে।"
+        mr: "आता क्लिअरन्स फी भरा, तेव्हाच तुमचे पैसे सुटतील."
+      told:
+        - "After I sent the money they asked for tax to return it."
+
+- id: family
+  notice: mha_digital_arrest
+  basis:
+    - {title: "MHA alert, 14 May 2024 (relative 'in custody' variant)", url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2020570"}
+  name: {en: "Relative in trouble", hi: "रिश्तेदार मुसीबत में", ta: "உறவினர் ஆபத்தில்", te: "బంధువు ఆపదలో", bn: "আত্মীয় বিপদে", mr: "नातेवाईक अडचणीत"}
+  moves:
+    - id: hook
+      do: ring_relative
+      say:
+        en: "Your son has been caught in a serious case. He is in our custody."
+        hi: "आपका बेटा एक बड़े केस में पकड़ा गया है। वह हमारी हिरासत में है।"
+        ta: "உங்கள் மகன் ஒரு பெரிய வழக்கில் சிக்கியுள்ளார். அவர் எங்கள் காவலில் இருக்கிறார்."
+        te: "మీ అబ్బాయి పెద్ద కేసులో పట్టుబడ్డాడు. అతను మా కస్టడీలో ఉన్నాడు."
+        bn: "আপনার ছেলে একটা বড় মামলায় ধরা পড়েছে। ও আমাদের হেফাজতে আছে।"
+        mr: "तुमचा मुलगा एका गंभीर प्रकरणात पकडला गेला आहे. तो आमच्या ताब्यात आहे."
+      told:
+        - "The caller said my daughter had an accident and is in hospital."
+        - "A policeman called to say my nephew is arrested with bad friends."
+    - id: voice
+      do: ring_relative
+      say:
+        en: "Listen, he is crying here. Papa, please save me."
+        hi: "सुनिए, वह यहाँ रो रहा है। पापा, मुझे बचा लो।"
+        ta: "கேளுங்கள், அவர் இங்கே அழுகிறார். அப்பா, என்னைக் காப்பாற்றுங்கள்."
+        te: "వినండి, అతను ఇక్కడ ఏడుస్తున్నాడు. నాన్నా, నన్ను కాపాడండి."
+        bn: "শুনুন, ও এখানে কাঁদছে। বাবা, আমাকে বাঁচাও।"
+        mr: "ऐका, तो इथे रडतोय. बाबा, मला वाचवा."
+      told:
+        - "I heard a voice like my son crying on the phone."
+    - id: isolate
+      do: ring_relative
+      say:
+        en: "Do not cut this call and do not ring anyone, or the case will go to court."
+        hi: "फ़ोन मत काटना और किसी को फ़ोन मत करना, नहीं तो केस कोर्ट चला जाएगा।"
+        ta: "காலை துண்டிக்காதீர்கள், யாருக்கும் போன் செய்யாதீர்கள், இல்லையென்றால் வழக்கு கோர்ட்டுக்குப் போய்விடும்."
+        te: "కాల్ కట్ చేయకండి, ఎవరికీ ఫోన్ చేయకండి, లేదంటే కేసు కోర్టుకు వెళ్తుంది."
+        bn: "ফোন কাটবেন না, কাউকে ফোন করবেন না, নইলে মামলা কোর্টে চলে যাবে।"
+        mr: "फोन कट करू नका आणि कुणाला फोन करू नका, नाहीतर केस कोर्टात जाईल."
+      told:
+        - "They did not let me call my son's number."
+    - id: pay
+      do: no_money
+      say:
+        en: "Send fifty thousand rupees right now and we will let him go without an FIR."
+        hi: "अभी पचास हज़ार रुपये भेजो, बिना एफ़आईआर के छोड़ देंगे।"
+        ta: "இப்போதே ஐம்பதாயிரம் ரூபாய் அனுப்புங்கள், எஃப்ஐஆர் இல்லாமல் விட்டுவிடுகிறோம்."
+        te: "ఇప్పుడే యాభై వేల రూపాయలు పంపండి, ఎఫ్‌ఐఆర్ లేకుండా వదిలేస్తాం."
+        bn: "এখনই পঞ্চাশ হাজার টাকা পাঠান, এফআইআর ছাড়াই ছেড়ে দেব।"
+        mr: "आत्ताच पन्नास हजार रुपये पाठवा, एफआयआर न करता सोडून देऊ."
+      told:
+        - "He asked for money by Google Pay to settle the matter."
+        - "They want money immediately for the operation."
+    - id: more
+      do: stop_report
+      say:
+        en: "That is not enough. Send more for the senior officer and the lawyer."
+        hi: "इतने से नहीं होगा। बड़े साहब और वकील के लिए और भेजो।"
+        ta: "இது போதாது. மேலதிகாரிக்கும் வக்கீலுக்கும் இன்னும் அனுப்புங்கள்."
+        te: "ఇది సరిపోదు. పై అధికారికి, లాయర్‌కు ఇంకా పంపండి."
+        bn: "এতে হবে না। বড় অফিসার আর উকিলের জন্য আরও পাঠান।"
+        mr: "एवढ्याने होणार नाही. मोठ्या साहेबांसाठी आणि वकिलासाठी अजून पाठवा."
+      told:
+        - "After I paid once they kept asking for more."
+
+- id: kyc
+  notice: rbi_kyc
+  basis:
+    - {title: "RBI caution on KYC frauds, 2 Feb 2024", url: "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57244"}
+  name: {en: "Bank KYC update", hi: "बैंक केवाईसी अपडेट", ta: "வங்கி KYC புதுப்பிப்பு", te: "బ్యాంక్ KYC అప్‌డేట్", bn: "ব্যাঙ্ক KYC আপডেট", mr: "बँक केवायसी अपडेट"}
+  moves:
+    - id: hook
+      do: call_bank
+      say:
+        en: "Your bank account will be blocked today because your KYC is not updated."
+        hi: "आपका केवाईसी अपडेट नहीं है, आज आपका बैंक खाता बंद हो जाएगा।"
+        ta: "உங்கள் KYC புதுப்பிக்கப்படவில்லை, இன்று உங்கள் வங்கிக் கணக்கு முடக்கப்படும்."
+        te: "మీ KYC అప్‌డేట్ కాలేదు, ఈరోజు మీ బ్యాంక్ ఖాతా బ్లాక్ అవుతుంది."
+        bn: "আপনার KYC আপডেট নেই, আজ আপনার ব্যাঙ্ক অ্যাকাউন্ট বন্ধ হয়ে যাবে।"
+        mr: "तुमचं केवायसी अपडेट नाही, आज तुमचं बँक खातं बंद होईल."
+      told:
+        - "A message said my debit card and net banking will be suspended if PAN is not linked."
+        - "The caller said he is from the bank and my account will be frozen."
+    - id: link
+      do: no_link
+      say:
+        en: "Open this link and install the app to update your KYC."
+        hi: "केवाईसी अपडेट करने के लिए यह लिंक खोलिए और ऐप इंस्टॉल कीजिए।"
+        ta: "KYC-ஐ புதுப்பிக்க இந்த லிங்கைத் திறந்து ஆப்பை இன்ஸ்டால் செய்யுங்கள்."
+        te: "KYC అప్‌డేట్ కోసం ఈ లింక్ తెరిచి యాప్ ఇన్‌స్టాల్ చేయండి."
+        bn: "KYC আপডেট করতে এই লিংক খুলে অ্যাপটা ইনস্টল করুন।"
+        mr: "केवायसी अपडेट करण्यासाठी ही लिंक उघडा आणि ॲप इन्स्टॉल करा."
+      told:
+        - "They sent an APK file on WhatsApp and told me to install it."
+        - "He gave me a website link to fill my bank login."
+    - id: card
+      do: no_details
+      say:
+        en: "Tell me your card number, expiry date and the three digits on the back."
+        hi: "अपना कार्ड नंबर, एक्सपायरी और पीछे के तीन अंक बताइए।"
+        ta: "உங்கள் கார்டு எண், காலாவதி தேதி, பின்னால் உள்ள மூன்று இலக்கங்களைச் சொல்லுங்கள்."
+        te: "మీ కార్డు నంబర్, గడువు తేదీ, వెనక ఉన్న మూడు అంకెలు చెప్పండి."
+        bn: "আপনার কার্ড নম্বর, মেয়াদ আর পেছনের তিনটে সংখ্যা বলুন।"
+        mr: "तुमचा कार्ड नंबर, एक्सपायरी आणि मागचे तीन अंक सांगा."
+      told:
+        - "He asked for my ATM card details to verify me."
+    - id: otp
+      do: no_otp
+      say:
+        en: "You will get an OTP now. Read it out to me."
+        hi: "अभी आपके पास एक ओटीपी आएगा, वह मुझे पढ़कर बताइए।"
+        ta: "இப்போது உங்களுக்கு ஒரு OTP வரும். அதை எனக்குச் சொல்லுங்கள்."
+        te: "ఇప్పుడు మీకు OTP వస్తుంది. అది నాకు చదివి చెప్పండి."
+        bn: "এখন আপনার কাছে একটা OTP আসবে, সেটা আমাকে পড়ে শোনান।"
+        mr: "आता तुम्हाला एक ओटीपी येईल, तो मला वाचून सांगा."
+      told:
+        - "The bank person wanted the code that came on my phone."
+    - id: again
+      do: block_report
+      say:
+        en: "That one failed. Another OTP is coming, tell me that too."
+        hi: "वह फ़ेल हो गया। एक और ओटीपी आ रहा है, वह भी बताइए।"
+        ta: "அது தோல்வியடைந்தது. இன்னொரு OTP வருகிறது, அதையும் சொல்லுங்கள்."
+        te: "అది ఫెయిల్ అయింది. ఇంకో OTP వస్తోంది, అది కూడా చెప్పండి."
+        bn: "ওটা ফেল হয়েছে। আরেকটা OTP আসছে, সেটাও বলুন।"
+        mr: "तो फेल झाला. अजून एक ओटीपी येतोय, तोही सांगा."
+      told:
+        - "Money was debited and he is asking for one more OTP."
+
+- id: power
+  basis:
+    - {title: "Tata Power-DDL fraud advisory", url: "https://tatapower-ddl.com/pr-details/199/2169686/fraud-alert-advisory---tata-power-delhi-distribution-limited-warns-its-customers-against-frauds"}
+    - {title: "Delhi discoms' advisory (PTI)", url: "https://theprint.in/india/electricity-bill-scam-delhi-discoms-urge-consumers-to-exercise-caution-follow-safety-tips/2167243"}
+  name: {en: "Electricity cut-off", hi: "बिजली कटने की धमकी", ta: "மின் இணைப்பு துண்டிப்பு", te: "కరెంట్ కట్ బెదిరింపు", bn: "বিদ্যুৎ কাটার হুমকি", mr: "वीज कापण्याची धमकी"}
+  moves:
+    - id: hook
+      do: check_bill
+      say:
+        en: "Your electricity will be cut tonight at 9:30 because last month's bill is not updated. Call this number."
+        hi: "पिछले महीने का बिल अपडेट नहीं है, आज रात 9:30 बजे आपकी बिजली काट दी जाएगी। इस नंबर पर फ़ोन करें।"
+        ta: "கடந்த மாத பில் புதுப்பிக்கப்படாததால் இன்று இரவு 9:30 மணிக்கு உங்கள் மின்சாரம் துண்டிக்கப்படும். இந்த எண்ணை அழைக்கவும்."
+        te: "గత నెల బిల్లు అప్‌డేట్ కాలేదు కాబట్టి ఈ రాత్రి 9:30కి మీ కరెంట్ కట్ చేస్తారు. ఈ నంబర్‌కు కాల్ చేయండి."
+        bn: "গত মাসের বিল আপডেট হয়নি, আজ রাত ৯:৩০-এ আপনার বিদ্যুৎ কেটে দেওয়া হবে। এই নম্বরে ফোন করুন।"
+        mr: "मागच्या महिन्याचं बिल अपडेट नाही, आज रात्री 9:30 ला तुमची वीज कापली जाईल. या नंबरवर फोन करा."
+      told:
+        - "I got a message that power supply will be disconnected tonight, contact the electricity officer immediately."
+    - id: officer
+      do: check_bill
+      say:
+        en: "I am the electricity officer. You paid, but our system does not show your payment."
+        hi: "मैं बिजली विभाग से अफ़सर बोल रहा हूँ। आपने बिल भरा है पर सिस्टम में दिख नहीं रहा।"
+        ta: "நான் மின்வாரிய அதிகாரி பேசுகிறேன். நீங்கள் கட்டியது எங்கள் சிஸ்டத்தில் காட்டவில்லை."
+        te: "నేను విద్యుత్ అధికారిని. మీరు కట్టిన బిల్లు మా సిస్టమ్‌లో కనిపించడం లేదు."
+        bn: "আমি বিদ্যুৎ দপ্তরের অফিসার বলছি। আপনি বিল দিয়েছেন, কিন্তু সিস্টেমে দেখাচ্ছে না।"
+        mr: "मी वीज विभागाचा अधिकारी बोलतोय. तुम्ही बिल भरलंय पण सिस्टममध्ये दिसत नाही."
+      told:
+        - "I said I already paid the bill but he said it is not updated in their computer."
+    - id: remote
+      do: no_app
+      say:
+        en: "Install this screen sharing app and tell me the code. I will update your bill."
+        hi: "यह स्क्रीन शेयरिंग ऐप डालिए और कोड बताइए, मैं आपका बिल अपडेट कर दूँगा।"
+        ta: "இந்த ஸ்கிரீன் ஷேரிங் ஆப்பை இன்ஸ்டால் செய்து கோடைச் சொல்லுங்கள், உங்கள் பில்லை நான் அப்டேட் செய்கிறேன்."
+        te: "ఈ స్క్రీన్ షేరింగ్ యాప్ వేసుకుని కోడ్ చెప్పండి, నేను మీ బిల్లు అప్‌డేట్ చేస్తాను."
+        bn: "এই স্ক্রিন শেয়ারিং অ্যাপটা ইনস্টল করে কোডটা বলুন, আমি আপনার বিল আপডেট করে দেব।"
+        mr: "हे स्क्रीन शेअरिंग ॲप टाका आणि कोड सांगा, मी तुमचं बिल अपडेट करतो."
+      told:
+        - "He asked me to download AnyDesk or QuickSupport."
+    - id: token
+      do: no_money
+      say:
+        en: "Pay just ten rupees so the bill gets updated."
+        hi: "सिर्फ़ दस रुपये भर दीजिए, बिल अपडेट हो जाएगा।"
+        ta: "வெறும் பத்து ரூபாய் கட்டுங்கள், பில் அப்டேட் ஆகிவிடும்."
+        te: "కేవలం పది రూపాయలు కట్టండి, బిల్లు అప్‌డేట్ అవుతుంది."
+        bn: "মাত্র দশ টাকা দিন, বিল আপডেট হয়ে যাবে।"
+        mr: "फक्त दहा रुपये भरा, बिल अपडेट होईल."
+      told:
+        - "He said make a small test payment while the screen is shared."
+    - id: pin
+      do: block_report
+      say:
+        en: "Now enter your PIN and tell me the OTP."
+        hi: "अब अपना पिन डालिए और ओटीपी बताइए।"
+        ta: "இப்போது உங்கள் PIN-ஐ உள்ளிட்டு OTP-ஐச் சொல்லுங்கள்."
+        te: "ఇప్పుడు మీ పిన్ నొక్కి, OTP చెప్పండి."
+        bn: "এবার আপনার পিন দিন আর OTP-টা বলুন।"
+        mr: "आता तुमचा पिन टाका आणि ओटीपी सांगा."
+      told:
+        - "While the app was open money started going out of my account."
+
+- id: upi
+  basis:
+    - {title: "RBI BE(A)WARE booklet: online sales platform frauds", url: "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53372"}
+    - {title: "NPCI UPI Safety Shield", url: "https://npci.org.in/what-we-do/upi/upi-safety-shield"}
+  name: {en: "Enter PIN to receive money", hi: "पैसे पाने के लिए पिन डालो", ta: "பணம் பெற PIN போடுங்கள்", te: "డబ్బు రావాలంటే పిన్ నొక్కండి", bn: "টাকা পেতে পিন দিন", mr: "पैसे मिळवायला पिन टाका"}
+  moves:
+    - id: hook
+      do: no_pin
+      say:
+        en: "I want to buy your item. I am in the army, so I will pay the full amount online now."
+        hi: "मुझे आपका सामान ख़रीदना है। मैं फ़ौज में हूँ, पूरा पैसा अभी ऑनलाइन भेज देता हूँ।"
+        ta: "உங்கள் பொருளை வாங்க விரும்புகிறேன். நான் ராணுவத்தில் இருக்கிறேன், முழுப் பணத்தையும் இப்போதே ஆன்லைனில் அனுப்புகிறேன்."
+        te: "మీ వస్తువు కొనాలనుకుంటున్నాను. నేను ఆర్మీలో ఉన్నాను, మొత్తం డబ్బు ఇప్పుడే ఆన్‌లైన్‌లో పంపిస్తాను."
+        bn: "আপনার জিনিসটা কিনতে চাই। আমি সেনাবাহিনীতে আছি, পুরো টাকা এখনই অনলাইনে দিয়ে দিচ্ছি।"
+        mr: "मला तुमची वस्तू विकत घ्यायची आहे. मी सैन्यात आहे, पूर्ण पैसे आत्ताच ऑनलाइन देतो."
+      told:
+        - "The buyer agreed to my price on OLX without seeing the sofa."
+        - "Someone called saying I have a refund pending and he will send it by UPI."
+    - id: request
+      do: no_pin
+      say:
+        en: "I have sent you a QR code. Scan it and the money will come to you."
+        hi: "मैंने आपको क्यूआर कोड भेजा है। स्कैन कीजिए, पैसा आपके पास आ जाएगा।"
+        ta: "உங்களுக்கு QR கோடு அனுப்பியிருக்கிறேன். ஸ்கேன் செய்யுங்கள், பணம் உங்களுக்கு வரும்."
+        te: "మీకు QR కోడ్ పంపాను. స్కాన్ చేయండి, డబ్బు మీకు వస్తుంది."
+        bn: "আপনাকে একটা QR কোড পাঠিয়েছি। স্ক্যান করুন, টাকা আপনার কাছে চলে আসবে।"
+        mr: "मी तुम्हाला क्यूआर कोड पाठवला आहे. स्कॅन करा, पैसे तुम्हाला मिळतील."
+      told:
+        - "He sent a payment request and told me to accept it."
+    - id: pin
+      do: no_pin
+      say:
+        en: "Enter your UPI PIN to receive the money."
+        hi: "पैसा पाने के लिए अपना यूपीआई पिन डालिए।"
+        ta: "பணத்தைப் பெற உங்கள் UPI PIN-ஐ உள்ளிடுங்கள்."
+        te: "డబ్బు అందుకోవడానికి మీ UPI పిన్ నొక్కండి."
+        bn: "টাকা পেতে আপনার UPI পিন দিন।"
+        mr: "पैसे मिळवण्यासाठी तुमचा यूपीआय पिन टाका."
+      told:
+        - "He said type the PIN and the amount will be credited."
+    - id: again
+      do: stop_report
+      say:
+        en: "The money got cut by mistake. Do it once more and both amounts will come back."
+        hi: "ग़लती से पैसा कट गया। एक बार और कीजिए, दोनों रकम वापस आ जाएगी।"
+        ta: "தவறுதலாக பணம் கழிந்துவிட்டது. இன்னொரு முறை செய்யுங்கள், இரண்டு தொகையும் திரும்ப வரும்."
+        te: "పొరపాటున డబ్బు కట్ అయింది. ఇంకోసారి చేయండి, రెండు మొత్తాలూ తిరిగి వస్తాయి."
+        bn: "ভুল করে টাকা কেটে গেছে। আরেকবার করুন, দুটো টাকাই ফেরত আসবে।"
+        mr: "चुकून पैसे कापले गेले. पुन्हा एकदा करा, दोन्ही रक्कम परत येईल."
+      told:
+        - "Money was deducted instead of coming and he tells me to scan again for refund."
+
+- id: job
+  notice: mha_task_job
+  basis:
+    - {title: "MHA release on task-based job frauds, 6 Dec 2023", url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1982936"}
+    - {title: "The Quint: reported job scam cases", url: "https://www.thequint.com/quintlab/how-to-identify-tackle-online-job-scams-frauds-guide-social-media/scamguard-interactive-guides-to-tackle-online-scams-and-frauds/online-job-scams/index.html"}
+  name: {en: "Part-time online job", hi: "घर बैठे पार्ट-टाइम काम", ta: "பகுதி நேர ஆன்லைன் வேலை", te: "పార్ట్-టైమ్ ఆన్‌లైన్ ఉద్యోగం", bn: "পার্ট-টাইম অনলাইন কাজ", mr: "पार्ट-टाइम ऑनलाइन काम"}
+  moves:
+    - id: hook
+      do: no_fee
+      say:
+        en: "Earn three thousand rupees a day from home. Just like videos on your phone."
+        hi: "घर बैठे रोज़ तीन हज़ार रुपये कमाइए। बस फ़ोन पर वीडियो लाइक करना है।"
+        ta: "வீட்டிலிருந்தே தினமும் மூவாயிரம் ரூபாய் சம்பாதியுங்கள். போனில் வீடியோக்களுக்கு லைக் போட்டால் போதும்."
+        te: "ఇంటి నుంచే రోజుకు మూడు వేల రూపాయలు సంపాదించండి. ఫోన్‌లో వీడియోలు లైక్ చేస్తే చాలు."
+        bn: "ঘরে বসে রোজ তিন হাজার টাকা আয় করুন। শুধু ফোনে ভিডিও লাইক করতে হবে।"
+        mr: "घरबसल्या रोज तीन हजार रुपये कमवा. फक्त फोनवर व्हिडिओ लाइक करायचे आहेत."
+      told:
+        - "An unknown number on WhatsApp offered me a part time job giving Google reviews."
+        - "HR of a company messaged about work from home with daily payment."
+    - id: trial
+      do: no_fee
+      say:
+        en: "Finish these three small tasks and send a screenshot. We will pay you 150 rupees."
+        hi: "ये तीन छोटे टास्क पूरे कीजिए और स्क्रीनशॉट भेजिए। हम 150 रुपये देंगे।"
+        ta: "இந்த மூன்று சிறிய டாஸ்க்குகளை முடித்து ஸ்கிரீன்ஷாட் அனுப்புங்கள். 150 ரூபாய் தருகிறோம்."
+        te: "ఈ మూడు చిన్న టాస్క్‌లు పూర్తి చేసి స్క్రీన్‌షాట్ పంపండి. 150 రూపాయలు ఇస్తాం."
+        bn: "এই তিনটে ছোট টাস্ক শেষ করে স্ক্রিনশট পাঠান। আমরা ১৫০ টাকা দেব।"
+        mr: "हे तीन छोटे टास्क पूर्ण करा आणि स्क्रीनशॉट पाठवा. आम्ही 150 रुपये देऊ."
+      told:
+        - "I liked some YouTube videos and they really paid me a small amount."
+    - id: group
+      do: no_fee
+      say:
+        en: "Your commission is paid. Join our Telegram group for bigger tasks."
+        hi: "आपका कमीशन भेज दिया है। बड़े टास्क के लिए हमारे टेलीग्राम ग्रुप में आइए।"
+        ta: "உங்கள் கமிஷன் செலுத்தப்பட்டது. பெரிய டாஸ்க்குகளுக்கு எங்கள் டெலிகிராம் குழுவில் சேருங்கள்."
+        te: "మీ కమీషన్ చెల్లించాం. పెద్ద టాస్క్‌ల కోసం మా టెలిగ్రామ్ గ్రూప్‌లో చేరండి."
+        bn: "আপনার কমিশন দেওয়া হয়েছে। বড় টাস্কের জন্য আমাদের টেলিগ্রাম গ্রুপে যোগ দিন।"
+        mr: "तुमचं कमिशन दिलं आहे. मोठ्या टास्कसाठी आमच्या टेलिग्राम ग्रुपमध्ये या."
+      told:
+        - "They added me to a Telegram group where everyone posts how much they earned."
+    - id: prepaid
+      do: no_fee
+      say:
+        en: "This is a prepaid task. Deposit one thousand rupees and get 1,300 back."
+        hi: "यह प्रीपेड टास्क है। एक हज़ार रुपये जमा कीजिए, 1,300 वापस मिलेंगे।"
+        ta: "இது ப்ரீபெய்ட் டாஸ்க். ஆயிரம் ரூபாய் டெபாசிட் செய்யுங்கள், 1,300 திரும்பக் கிடைக்கும்."
+        te: "ఇది ప్రీపెయిడ్ టాస్క్. వెయ్యి రూపాయలు డిపాజిట్ చేయండి, 1,300 తిరిగి వస్తాయి."
+        bn: "এটা প্রিপেড টাস্ক। এক হাজার টাকা জমা দিন, ১,৩০০ ফেরত পাবেন।"
+        mr: "हा प्रीपेड टास्क आहे. एक हजार रुपये जमा करा, 1,300 परत मिळतील."
+      told:
+        - "Now they want me to invest money first to get the next task."
+    - id: bigger
+      do: stop_report
+      say:
+        en: "You must finish the whole set. Deposit more or you cannot withdraw."
+        hi: "पूरा सेट ख़त्म करना होगा। और पैसा जमा कीजिए, नहीं तो निकाल नहीं पाएँगे।"
+        ta: "முழு செட்டையும் முடிக்க வேண்டும். இன்னும் டெபாசிட் செய்யுங்கள், இல்லையென்றால் பணம் எடுக்க முடியாது."
+        te: "మొత్తం సెట్ పూర్తి చేయాలి. ఇంకా డిపాజిట్ చేయండి, లేదంటే డబ్బు తీసుకోలేరు."
+        bn: "পুরো সেট শেষ করতে হবে। আরও টাকা জমা দিন, নইলে তুলতে পারবেন না।"
+        mr: "पूर्ण सेट संपवावा लागेल. अजून पैसे जमा करा, नाहीतर काढता येणार नाहीत."
+      told:
+        - "They say I made a mistake in the task and must put a larger amount to continue."
+    - id: tax
+      do: stop_report
+      say:
+        en: "Your account is frozen. Pay tax first, then you can withdraw everything."
+        hi: "आपका खाता फ़्रीज़ हो गया है। पहले टैक्स भरिए, फिर सब निकाल सकते हैं।"
+        ta: "உங்கள் கணக்கு முடக்கப்பட்டுள்ளது. முதலில் வரி கட்டுங்கள், பிறகு எல்லாவற்றையும் எடுக்கலாம்."
+        te: "మీ ఖాతా ఫ్రీజ్ అయింది. ముందు ట్యాక్స్ కట్టండి, తర్వాత అంతా తీసుకోవచ్చు."
+        bn: "আপনার অ্যাকাউন্ট ফ্রিজ হয়ে গেছে। আগে ট্যাক্স দিন, তারপর সব তুলতে পারবেন।"
+        mr: "तुमचं खातं गोठवलं आहे. आधी टॅक्स भरा, मग सगळं काढता येईल."
+      told:
+        - "The website shows a big balance but they want tax before I can take it out."
+
+- id: invest
+  notice: sebi_fake_trading
+  basis:
+    - {title: "SEBI advisory on fraudulent trading schemes, 22 Aug 2025", url: "https://files.hdfcfund.com/s3fs-public/inline-files/2025-08-22-SEBI%20Press%20Release%20%281%29.pdf"}
+    - {title: "Open: fake investment groups, I4C case", url: "https://openthemagazine.com/india/fake-profits-real-losses-the-new-investment-fraud-sweeping-whatsapp-and-telegram-groups"}
+  name: {en: "Fake share trading app", hi: "नकली शेयर ट्रेडिंग ऐप", ta: "போலி பங்கு வர்த்தக ஆப்", te: "నకిలీ షేర్ ట్రేడింగ్ యాప్", bn: "ভুয়ো শেয়ার ট্রেডিং অ্যাপ", mr: "बनावट शेअर ट्रेडिंग ॲप"}
+  moves:
+    - id: hook
+      do: leave_group
+      say:
+        en: "Welcome to our free stock tips group. Our expert shares sure-shot shares every day."
+        hi: "हमारे फ़्री स्टॉक टिप्स ग्रुप में स्वागत है। हमारे एक्सपर्ट रोज़ पक्के शेयर बताते हैं।"
+        ta: "எங்கள் இலவச பங்கு டிப்ஸ் குழுவுக்கு வரவேற்கிறோம். எங்கள் நிபுணர் தினமும் உறுதியான பங்குகளைச் சொல்வார்."
+        te: "మా ఉచిత స్టాక్ టిప్స్ గ్రూప్‌కు స్వాగతం. మా నిపుణుడు రోజూ ఖచ్చితమైన షేర్లు చెబుతారు."
+        bn: "আমাদের ফ্রি স্টক টিপস গ্রুপে স্বাগত। আমাদের এক্সপার্ট রোজ নিশ্চিত শেয়ার বলে দেন।"
+        mr: "आमच्या मोफत स्टॉक टिप्स ग्रुपमध्ये स्वागत. आमचे एक्स्पर्ट रोज खात्रीचे शेअर सांगतात."
+      told:
+        - "I was added to an unknown WhatsApp group about share market investment."
+    - id: proof
+      do: leave_group
+      say:
+        en: "See these screenshots. Our members doubled their money in one month."
+        hi: "ये स्क्रीनशॉट देखिए। हमारे मेंबर्स का पैसा एक महीने में दोगुना हो गया।"
+        ta: "இந்த ஸ்கிரீன்ஷாட்களைப் பாருங்கள். எங்கள் உறுப்பினர்களின் பணம் ஒரே மாதத்தில் இரட்டிப்பானது."
+        te: "ఈ స్క్రీన్‌షాట్‌లు చూడండి. మా సభ్యుల డబ్బు ఒక్క నెలలో రెట్టింపైంది."
+        bn: "এই স্ক্রিনশটগুলো দেখুন। আমাদের মেম্বারদের টাকা এক মাসে দ্বিগুণ হয়েছে।"
+        mr: "हे स्क्रीनशॉट बघा. आमच्या मेंबर्सचे पैसे एका महिन्यात दुप्पट झाले."
+      told:
+        - "People in the group keep posting their profits and thanking the teacher."
+    - id: app
+      do: no_app
+      say:
+        en: "Install our trading app from this link. You get special institutional rates there."
+        hi: "इस लिंक से हमारा ट्रेडिंग ऐप डालिए। वहाँ आपको ख़ास इंस्टीट्यूशनल रेट मिलेगा।"
+        ta: "இந்த லிங்கிலிருந்து எங்கள் டிரேடிங் ஆப்பை இன்ஸ்டால் செய்யுங்கள். அங்கே சிறப்பு நிறுவன விலை கிடைக்கும்."
+        te: "ఈ లింక్ నుంచి మా ట్రేడింగ్ యాప్ వేసుకోండి. అక్కడ మీకు ప్రత్యేక ఇన్‌స్టిట్యూషనల్ రేటు వస్తుంది."
+        bn: "এই লিংক থেকে আমাদের ট্রেডিং অ্যাপ ইনস্টল করুন। সেখানে বিশেষ ইনস্টিটিউশনাল রেট পাবেন।"
+        mr: "या लिंकवरून आमचं ट्रेडिंग ॲप टाका. तिथे तुम्हाला खास इन्स्टिट्यूशनल रेट मिळेल."
+      told:
+        - "The app is not on Play Store, they sent a private link for trading and IPO."
+    - id: profit
+      do: no_money
+      say:
+        en: "Your profit is already showing in the app. Invest a bigger amount today."
+        hi: "ऐप में आपका मुनाफ़ा दिख रहा है। आज और बड़ी रकम लगाइए।"
+        ta: "ஆப்பில் உங்கள் லாபம் தெரிகிறது. இன்று இன்னும் பெரிய தொகையை முதலீடு செய்யுங்கள்."
+        te: "యాప్‌లో మీ లాభం కనిపిస్తోంది. ఈరోజు ఇంకా పెద్ద మొత్తం పెట్టండి."
+        bn: "অ্যাপে আপনার লাভ দেখাচ্ছে। আজ আরও বড় অঙ্ক লাগান।"
+        mr: "ॲपमध्ये तुमचा नफा दिसतोय. आज अजून मोठी रक्कम गुंतवा."
+      told:
+        - "My balance in the app grew very fast so they told me to put in more lakhs."
+    - id: tax
+      do: stop_report
+      say:
+        en: "To withdraw your profit, first deposit twenty percent tax."
+        hi: "मुनाफ़ा निकालने के लिए पहले बीस प्रतिशत टैक्स जमा कीजिए।"
+        ta: "லாபத்தை எடுக்க முதலில் இருபது சதவீத வரியை டெபாசிட் செய்யுங்கள்."
+        te: "లాభం తీసుకోవాలంటే ముందు ఇరవై శాతం ట్యాక్స్ జమ చేయండి."
+        bn: "লাভ তুলতে হলে আগে কুড়ি শতাংশ ট্যাক্স জমা দিন।"
+        mr: "नफा काढण्यासाठी आधी वीस टक्के टॅक्स भरा."
+      told:
+        - "When I tried to withdraw my investment they demanded a fee."
+    - id: frozen
+      do: stop_report
+      say:
+        en: "Your trading account is under review. Pay the security deposit to unlock it."
+        hi: "आपका ट्रेडिंग खाता जाँच में है। खोलने के लिए सिक्योरिटी डिपॉज़िट भरिए।"
+        ta: "உங்கள் டிரேடிங் கணக்கு ஆய்வில் உள்ளது. திறக்க பாதுகாப்பு வைப்புத்தொகை செலுத்துங்கள்."
+        te: "మీ ట్రేడింగ్ ఖాతా పరిశీలనలో ఉంది. తెరవాలంటే సెక్యూరిటీ డిపాజిట్ కట్టండి."
+        bn: "আপনার ট্রেডিং অ্যাকাউন্ট রিভিউতে আছে। খুলতে সিকিউরিটি ডিপোজিট দিন।"
+        mr: "तुमचं ट्रेडिंग खातं तपासणीत आहे. उघडण्यासाठी सिक्युरिटी डिपॉझिट भरा."
+      told:
+        - "My access to the trading app is blocked and I cannot get my money out."
+
+- id: loan
+  notice: rbi_loan_apps
+  basis:
+    - {title: "RBI caution on unauthorised lending apps, 23 Dec 2020", url: "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=50846"}
+  name: {en: "Instant loan app", hi: "झटपट लोन ऐप", ta: "உடனடி கடன் ஆப்", te: "ఇన్‌స్టంట్ లోన్ యాప్", bn: "ইনস্ট্যান্ট লোন অ্যাপ", mr: "झटपट कर्ज ॲप"}
+  moves:
+    - id: hook
+      do: no_app
+      say:
+        en: "Your loan of two lakh rupees is approved. No documents needed."
+        hi: "आपका दो लाख रुपये का लोन मंज़ूर हो गया है। कोई काग़ज़ नहीं चाहिए।"
+        ta: "உங்களுக்கு இரண்டு லட்சம் ரூபாய் கடன் அனுமதிக்கப்பட்டுள்ளது. ஆவணங்கள் தேவையில்லை."
+        te: "మీకు రెండు లక్షల రూపాయల లోన్ మంజూరైంది. పత్రాలు అవసరం లేదు."
+        bn: "আপনার দু'লাখ টাকার লোন মঞ্জুর হয়েছে। কোনো কাগজ লাগবে না।"
+        mr: "तुमचं दोन लाख रुपयांचं कर्ज मंजूर झालं आहे. कागदपत्रं लागणार नाहीत."
+      told:
+        - "I got an offer for a pre approved instant personal loan in five minutes."
+    - id: permissions
+      do: no_app
+      say:
+        en: "Install the loan app and allow your contacts and photos."
+        hi: "लोन ऐप डालिए और कॉन्टैक्ट्स और फ़ोटो की इजाज़त दीजिए।"
+        ta: "லோன் ஆப்பை இன்ஸ்டால் செய்து, தொடர்புகளுக்கும் புகைப்படங்களுக்கும் அனுமதி கொடுங்கள்."
+        te: "లోన్ యాప్ వేసుకుని కాంటాక్ట్స్, ఫోటోలకు అనుమతి ఇవ్వండి."
+        bn: "লোন অ্যাপটা ইনস্টল করে কনট্যাক্ট আর ছবির অনুমতি দিন।"
+        mr: "लोन ॲप टाका आणि कॉन्टॅक्ट्स व फोटोंची परवानगी द्या."
+      told:
+        - "The loan app asked for access to my gallery and phone book."
+    - id: fee
+      do: no_fee
+      say:
+        en: "Pay the processing fee first, then the loan will reach your account."
+        hi: "पहले प्रोसेसिंग फ़ीस भरिए, फिर लोन आपके खाते में आ जाएगा।"
+        ta: "முதலில் செயலாக்கக் கட்டணம் செலுத்துங்கள், பிறகு கடன் உங்கள் கணக்கில் வரும்."
+        te: "ముందు ప్రాసెసింగ్ ఫీజు కట్టండి, తర్వాత లోన్ మీ ఖాతాలో పడుతుంది."
+        bn: "আগে প্রসেসিং ফি দিন, তারপর লোন আপনার অ্যাকাউন্টে আসবে।"
+        mr: "आधी प्रोसेसिंग फी भरा, मग कर्ज तुमच्या खात्यात येईल."
+      told:
+        - "They want GST and insurance charges before giving the loan."
+    - id: demand
+      do: no_threat
+      say:
+        en: "Repay double the amount today, or we will call everyone you know."
+        hi: "आज ही दोगुना पैसा लौटाओ, नहीं तो तुम्हारे सब जानने वालों को फ़ोन करेंगे।"
+        ta: "இன்றே இரட்டிப்புத் தொகையைத் திருப்பிக் கொடுங்கள், இல்லையென்றால் உங்களுக்குத் தெரிந்த எல்லோருக்கும் போன் செய்வோம்."
+        te: "ఈరోజే రెట్టింపు కట్టండి, లేదంటే మీకు తెలిసిన అందరికీ ఫోన్ చేస్తాం."
+        bn: "আজই দ্বিগুণ টাকা ফেরত দাও, নইলে তোমার চেনা সবাইকে ফোন করব।"
+        mr: "आजच दुप्पट पैसे परत करा, नाहीतर तुमच्या ओळखीच्या सगळ्यांना फोन करू."
+      told:
+        - "I borrowed only five thousand for seven days and now they demand a huge amount with abuse."
+    - id: photos
+      do: no_threat
+      say:
+        en: "We will send your edited photos to all your contacts."
+        hi: "तुम्हारी एडिट की हुई फ़ोटो तुम्हारे सब कॉन्टैक्ट्स को भेज देंगे।"
+        ta: "உங்கள் திருத்தப்பட்ட புகைப்படங்களை உங்கள் எல்லா தொடர்புகளுக்கும் அனுப்புவோம்."
+        te: "మీ ఎడిట్ చేసిన ఫోటోలను మీ కాంటాక్ట్స్ అందరికీ పంపిస్తాం."
+        bn: "তোমার এডিট করা ছবি তোমার সব কনট্যাক্টকে পাঠিয়ে দেব।"
+        mr: "तुमचे एडिट केलेले फोटो तुमच्या सगळ्या कॉन्टॅक्ट्सना पाठवू."
+      told:
+        - "The loan recovery agents are threatening to make my morphed pictures viral."
+
+- id: lottery
+  basis:
+    - {title: "RBI BE(A)WARE booklet: lottery frauds", url: "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53372"}
+  name: {en: "Lottery prize", hi: "लॉटरी का इनाम", ta: "லாட்டரி பரிசு", te: "లాటరీ బహుమతి", bn: "লটারির পুরস্কার", mr: "लॉटरीचं बक्षीस"}
+  moves:
+    - id: hook
+      do: no_fee
+      say:
+        en: "Congratulations! You have won 25 lakh rupees in the KBC lucky draw."
+        hi: "बधाई हो! केबीसी लकी ड्रॉ में आपने 25 लाख रुपये जीते हैं।"
+        ta: "வாழ்த்துகள்! KBC லக்கி டிராவில் நீங்கள் 25 லட்சம் ரூபாய் வென்றுள்ளீர்கள்."
+        te: "అభినందనలు! KBC లక్కీ డ్రాలో మీరు 25 లక్షల రూపాయలు గెలుచుకున్నారు."
+        bn: "অভিনন্দন! KBC লাকি ড্র-তে আপনি ২৫ লাখ টাকা জিতেছেন।"
+        mr: "अभिनंदन! केबीसी लकी ड्रॉमध्ये तुम्ही 25 लाख रुपये जिंकले आहेत."
+      told:
+        - "My mobile number was selected as a winner of a car and cash prize."
+    - id: manager
+      do: no_fee
+      say:
+        en: "Save this number and call the lottery manager on WhatsApp."
+        hi: "यह नंबर सेव कीजिए और व्हाट्सऐप पर लॉटरी मैनेजर को कॉल कीजिए।"
+        ta: "இந்த எண்ணை சேமித்து, வாட்ஸ்அப்பில் லாட்டரி மேனேஜரை அழையுங்கள்."
+        te: "ఈ నంబర్ సేవ్ చేసుకుని వాట్సాప్‌లో లాటరీ మేనేజర్‌కు కాల్ చేయండి."
+        bn: "এই নম্বরটা সেভ করে হোয়াটসঅ্যাপে লটারি ম্যানেজারকে ফোন করুন।"
+        mr: "हा नंबर सेव्ह करा आणि व्हॉट्सॲपवर लॉटरी मॅनेजरला कॉल करा."
+      told:
+        - "They gave a head office number to claim the prize."
+    - id: details
+      do: no_details
+      say:
+        en: "Send your bank details and a photo of your Aadhaar to claim the prize."
+        hi: "इनाम लेने के लिए बैंक डिटेल और आधार की फ़ोटो भेजिए।"
+        ta: "பரிசைப் பெற உங்கள் வங்கி விவரங்களையும் ஆதார் புகைப்படத்தையும் அனுப்புங்கள்."
+        te: "బహుమతి తీసుకోవడానికి మీ బ్యాంక్ వివరాలు, ఆధార్ ఫోటో పంపండి."
+        bn: "পুরস্কার পেতে আপনার ব্যাঙ্ক ডিটেলস আর আধারের ছবি পাঠান।"
+        mr: "बक्षीस घेण्यासाठी बँक डिटेल्स आणि आधारचा फोटो पाठवा."
+      told:
+        - "For the prize they asked my account number, IFSC and ID proof."
+    - id: fee
+      do: no_fee
+      say:
+        en: "Pay the registration fee of 8,000 rupees and the prize cheque will be released."
+        hi: "8,000 रुपये रजिस्ट्रेशन फ़ीस भरिए, इनाम का चेक जारी हो जाएगा।"
+        ta: "8,000 ரூபாய் பதிவுக் கட்டணம் செலுத்துங்கள், பரிசு காசோலை வெளியிடப்படும்."
+        te: "8,000 రూపాయల రిజిస్ట్రేషన్ ఫీజు కట్టండి, బహుమతి చెక్ విడుదల అవుతుంది."
+        bn: "৮,০০০ টাকা রেজিস্ট্রেশন ফি দিন, পুরস্কারের চেক ছাড়া হবে।"
+        mr: "8,000 रुपये रजिस्ट्रेशन फी भरा, बक्षिसाचा चेक मिळेल."
+      told:
+        - "To get the prize money I must first pay a small processing charge."
+    - id: more
+      do: stop_report
+      say:
+        en: "The bank has stopped the cheque. Pay GST and transfer charges also."
+        hi: "बैंक ने चेक रोक लिया है। जीएसटी और ट्रांसफ़र चार्ज भी भरिए।"
+        ta: "வங்கி காசோலையை நிறுத்தி வைத்துள்ளது. GST மற்றும் பரிமாற்றக் கட்டணத்தையும் செலுத்துங்கள்."
+        te: "బ్యాంక్ చెక్ ఆపింది. GST, ట్రాన్స్‌ఫర్ చార్జీలు కూడా కట్టండి."
+        bn: "ব্যাঙ্ক চেক আটকে দিয়েছে। GST আর ট্রান্সফার চার্জও দিন।"
+        mr: "बँकेने चेक थांबवला आहे. जीएसटी आणि ट्रान्सफर चार्जही भरा."
+      told:
+        - "I paid for the lottery but now they want income tax also."
+
+- id: parcel
+  basis:
+    - {title: "RBI BE(A)WARE booklet: phishing links", url: "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53372"}
+  name: {en: "Parcel delivery fee", hi: "पार्सल डिलीवरी शुल्क", ta: "பார்சல் டெலிவரி கட்டணம்", te: "పార్సిల్ డెలివరీ ఫీజు", bn: "পার্সেল ডেলিভারি ফি", mr: "पार्सल डिलिव्हरी शुल्क"}
+  moves:
+    - id: hook
+      do: no_link
+      say:
+        en: "Your parcel could not be delivered because the address is incomplete."
+        hi: "पता अधूरा होने की वजह से आपका पार्सल डिलीवर नहीं हो पाया।"
+        ta: "முகவரி முழுமையாக இல்லாததால் உங்கள் பார்சலை டெலிவரி செய்ய முடியவில்லை."
+        te: "చిరునామా అసంపూర్తిగా ఉండటంతో మీ పార్సిల్ డెలివరీ కాలేదు."
+        bn: "ঠিকানা অসম্পূর্ণ বলে আপনার পার্সেল ডেলিভারি করা যায়নি।"
+        mr: "पत्ता अपूर्ण असल्यामुळे तुमचं पार्सल डिलिव्हर झालं नाही."
+      told:
+        - "I got a message that my package is on hold at customs."
+    - id: fee
+      do: no_link
+      say:
+        en: "Open this link and pay a small fee of 25 rupees to get the parcel released."
+        hi: "यह लिंक खोलिए और पार्सल छुड़ाने के लिए 25 रुपये का छोटा शुल्क भरिए।"
+        ta: "இந்த லிங்கைத் திறந்து, பார்சலைப் பெற 25 ரூபாய் சிறு கட்டணம் செலுத்துங்கள்."
+        te: "ఈ లింక్ తెరిచి, పార్సిల్ విడుదలకు 25 రూపాయల చిన్న ఫీజు కట్టండి."
+        bn: "এই লিংক খুলে পার্সেল ছাড়াতে ২৫ টাকার ছোট ফি দিন।"
+        mr: "ही लिंक उघडा आणि पार्सल सोडवण्यासाठी 25 रुपयांचं छोटं शुल्क भरा."
+      told:
+        - "The courier message asks to pay customs duty through a web link."
+    - id: card
+      do: no_details
+      say:
+        en: "Enter your card details and OTP on the page to confirm the delivery."
+        hi: "डिलीवरी पक्की करने के लिए पेज पर कार्ड डिटेल और ओटीपी डालिए।"
+        ta: "டெலிவரியை உறுதி செய்ய பக்கத்தில் கார்டு விவரங்களையும் OTP-ஐயும் உள்ளிடுங்கள்."
+        te: "డెలివరీ నిర్ధారణకు పేజీలో కార్డు వివరాలు, OTP నమోదు చేయండి."
+        bn: "ডেলিভারি নিশ্চিত করতে পেজে কার্ড ডিটেলস আর OTP দিন।"
+        mr: "डिलिव्हरी पक्की करण्यासाठी पेजवर कार्ड डिटेल्स आणि ओटीपी टाका."
+      told:
+        - "The delivery page wanted my debit card number and CVV."
+    - id: refund
+      do: no_app
+      say:
+        en: "Extra money was cut by mistake. Share your screen and I will refund it."
+        hi: "ग़लती से ज़्यादा पैसा कट गया। स्क्रीन शेयर कीजिए, मैं रिफ़ंड कर देता हूँ।"
+        ta: "தவறுதலாக கூடுதல் பணம் கழிந்துவிட்டது. ஸ்கிரீனை ஷேர் செய்யுங்கள், நான் திருப்பித் தருகிறேன்."
+        te: "పొరపాటున ఎక్కువ డబ్బు కట్ అయింది. స్క్రీన్ షేర్ చేయండి, రీఫండ్ చేస్తాను."
+        bn: "ভুল করে বেশি টাকা কেটে গেছে। স্ক্রিন শেয়ার করুন, আমি রিফান্ড করে দিচ্ছি।"
+        mr: "चुकून जास्त पैसे कापले गेले. स्क्रीन शेअर करा, मी रिफंड करतो."
+      told:
+        - "A courier customer care person wants remote access to return my money."
