@@ -1,7 +1,7 @@
 # अगली चाल · Agli Chaal
 
 **Know the caller's next line before they say it.**
-BharatGen Embeddathon 2026. Team: M S Jayamouthikhan, [teammate name].
+BharatGen Embeddathon 2026. Team: M S Jayamouthikhan and Praveen Ganesh.
 
 **Problem.** In the three financial years to March 2026, people in India filed over 53.8 lakh cyber fraud complaints and reported over ₹56,087 crore lost. About ₹206 crore has been refunded [1]. Help has to come while the caller is still on the line. Existing tools can say "this may be a scam". They do not say what will happen next, which is what a frightened person needs in order to stop.
 
