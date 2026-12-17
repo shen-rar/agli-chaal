@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
 
 from app.engine import Engine, Settings, split_events  # noqa: E402
 from app.library import LANGUAGES, Library  # noqa: E402
@@ -52,7 +52,7 @@ def test_every_move_is_written_in_every_display_language():
 
 
 def test_interface_text_is_complete():
-    js = (ROOT / "web/strings.js").read_text(encoding="utf8")
+    js = (ROOT / "src/web/strings.js").read_text(encoding="utf8")
     blocks = re.findall(r"^  (\w\w): \{\n(.*?)^  \},", js, re.S | re.M)
     keys = {lang: re.findall(r"^    (\w+):", body, re.M) for lang, body in blocks}
     assert set(keys) == set(LANGUAGES)
@@ -130,15 +130,17 @@ def test_only_one_file_touches_a_model():
     """The rule is one model only. This fails if a model library or AI service appears anywhere else."""
     banned = re.compile(r"\b(transformers|torch|onnx|tensorflow|openai|ollama|sentence_transformers|"
                         r"AutoModel|SpeechRecognition|speechSynthesis|huggingface_hub|rerank)\b")
-    for path in [*ROOT.glob("app/*.py"), *ROOT.glob("web/*.js"), *ROOT.glob("web/*.html")]:
+    files = [*ROOT.glob("src/app/*.py"), *ROOT.glob("src/web/*.js"), *ROOT.glob("src/web/*.html")]
+    assert len(files) >= 7, "the code has moved: update this test"
+    for path in files:
         if path.name != "param2.py":
             assert not banned.search(path.read_text(encoding="utf8")), path
-    assert set(re.findall(r'"([\w-]+/[\w.-]*[Ee]mbedding[\w.-]*)"', (ROOT / "app/param2.py").read_text(encoding="utf8"))) \
+    assert set(re.findall(r'"([\w-]+/[\w.-]*[Ee]mbedding[\w.-]*)"', (ROOT / "src/app/param2.py").read_text(encoding="utf8"))) \
         == {"bharatgenai/Param2-Embedding-1.4B"}
 
 
 def test_page_loads_nothing_from_other_sites():
-    for path in [*ROOT.glob("web/*.css"), *ROOT.glob("web/*.html"), *ROOT.glob("web/*.js")]:
+    for path in [*ROOT.glob("src/web/*.css"), *ROOT.glob("src/web/*.html"), *ROOT.glob("src/web/*.js")]:
         assert not re.search(r"(src|href|url|import|fetch)[^\n]{0,4}[(=\"' ]+https?://", path.read_text(encoding="utf8")), path
 
 
@@ -166,3 +168,18 @@ def test_api(monkeypatch):
         assert client.post("/api/read", json={"events": []}).status_code == 422
         assert client.post("/api/read", json={"events": [{"text": " "}]}).status_code == 422
         assert client.get("/api/model-calls").json()["total_calls"] == 0
+
+
+def test_repository_layout_and_no_secrets():
+    """The organisers' layout, and the key never in Git."""
+    import subprocess
+
+    for name in ("README.md", ".env.example", ".gitignore", "requirements.txt", "src", "evaluation"):
+        assert (ROOT / name).exists(), name
+    assert ".env" in (ROOT / ".gitignore").read_text(encoding="utf8").split()
+    for line in (ROOT / ".env.example").read_text(encoding="utf8").splitlines():
+        if not line.startswith("#") and "KEY=" in line:
+            assert line.split("=", 1)[1] == "", line
+    tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    if tracked:  # not a Git checkout (e.g. a zip download): nothing to check
+        assert ".env" not in tracked

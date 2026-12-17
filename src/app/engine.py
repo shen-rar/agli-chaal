@@ -11,7 +11,7 @@ sequences with a small left-to-right hidden Markov model per script:
   ordinary     a rival explanation: every sentence came from a genuine everyday call
 
 It is plain arithmetic, not a second AI model: there are no learned weights beyond the
-five numbers in `Settings`, which are chosen by eval/tune.py on development data.
+five numbers in `Settings`, which are chosen by evaluation/tune.py on development data.
 """
 from __future__ import annotations
 

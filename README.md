@@ -12,18 +12,18 @@ Built for the BharatGen Embeddathon 2026. The only AI model in it is **Param 2 E
 2. Open `http://localhost:8000/?demo=1&lang=hi`, press **अभी यही कहा** (They just said this) a few times, then change the language at the top.
 3. Press the Malayalam example. Our library has no Malayalam in it, and it still finds the script.
 4. Open **How it worked this out** at the bottom of a result to see Param 2's similarity numbers.
-5. Type a new sentence. This needs Param 2 running. **The Embeddathon API closes at 6 pm on 17 December**, so after that use the open weights (see "To type your own sentences").
-6. Check the numbers: `python eval/run.py` recomputes every result from the Param 2 vectors saved in `eval/.cache.npz`, with no model call. The answers are in [docs/EVALUATION.md](docs/EVALUATION.md).
+5. Type a new sentence. This needs Param 2 running: the open weights on your machine, or the Embeddathon API while it is open (see "To type your own sentences").
+6. Check the numbers: `python evaluation/run.py` recomputes every result from the Param 2 vectors saved in `evaluation/.cache.npz`, with no model call. The answers are in [docs/EVALUATION.md](docs/EVALUATION.md), and what it returned for every test query is in [evaluation/outputs/](evaluation/outputs).
 
 | Rule | How this project meets it |
 | --- | --- |
-| Param 2 Embedding is the only AI model | Only [`app/param2.py`](app/param2.py) calls a model. A test fails if another model library appears in the app. |
+| Param 2 Embedding is the only AI model | Only [`src/app/param2.py`](src/app/param2.py) calls a model. A test fails if another model library appears in the app. |
 | README lists every model call | See "Every model call" below. `/api/model-calls` lists the calls made while it runs. |
-| Short evaluation | [docs/EVALUATION.md](docs/EVALUATION.md): 31 scam and 16 genuine call stories in 15 languages, and two public test sets. |
+| Evaluation folder | [`evaluation/`](evaluation): the test queries, what the product returned for each one ([`outputs/`](evaluation/outputs)), and the accuracy results ([`results.json`](evaluation/results.json), [docs/EVALUATION.md](docs/EVALUATION.md)): 31 scam and 16 genuine call stories in 15 languages and Hinglish, and two public test sets. Compared with word matching (no AI). |
 | At least two languages | Input in any language Param 2 reads, measured in 15 and Hinglish. Display in English, Hindi, Tamil, Telugu, Bengali and Marathi. |
-| Finds and shows content, writes nothing | Every line on screen is stored in [`data/`](data). |
+| Finds and shows content, writes nothing | Every line on screen is stored in [`src/data/`](src/data). |
 | Credit for libraries and data | See "Credits". |
-| No API key in the code | The key is read from `.env`, which Git ignores. |
+| No API key in the code | The key is read from `.env`, which Git ignores. [`.env.example`](.env.example) has the names only, and a test fails if `.env` is ever committed. |
 
 ![The scoresheet after two events in Hindi](docs/screenshot.png)
 
@@ -43,6 +43,15 @@ Warning people that "this may be a scam" is hard to act on when a uniformed "off
 
 Each sheet also shows the government's own warning, in the official translation where one exists, a button to call 1930, and a message to send to your family.
 
+## Who it is for
+
+People in India who get a call that feels wrong, and the family member sitting next to them: older parents, first-time smartphone users, students and anyone who is told "this is the police". It also suits bank and helpline staff who talk to someone in the middle of such a call.
+
+## Languages tested
+
+- **Input, measured in the evaluation (15 languages and Hinglish):** Assamese, Bengali, English, Gujarati, Hindi, Kannada, Kashmiri, Malayalam, Marathi, Nepali, Odia, Punjabi, Tamil, Telugu, Urdu, and Hindi written in Latin letters (Hinglish). The library is written in six of them, so the rest test languages it has never seen. Results by language are in [docs/EVALUATION.md](docs/EVALUATION.md).
+- **Display:** English, Hindi, Tamil, Telugu, Bengali and Marathi.
+
 ## Try it
 
 You need Python 3.12 or newer.
@@ -53,6 +62,7 @@ cd agli-chaal
 python -m venv .venv
 .venv/Scripts/activate          # Windows. On macOS or Linux: source .venv/bin/activate
 pip install -r requirements.txt
+cd src
 python -m app.server
 ```
 
@@ -62,8 +72,8 @@ Open <http://localhost:8000>. The eight examples and all the taps work at once, 
 
 | | How |
 | --- | --- |
-| On your machine | Accept the terms on the [model page](https://huggingface.co/bharatgenai/Param2-Embedding-1.4B), run `hf auth login`, then `pip install -r requirements-model.txt`. The first start downloads 3.2 GB. It uses an NVIDIA GPU if there is one, and otherwise the processor. **We have not tested this way yet:** we were still waiting for access to the weights. |
-| Through the API | Copy `.env.example` to `.env` and fill in `PARAM2_API_KEY`. Never commit that file. This is how we ran it. |
+| On your machine | Accept the terms on the [model page](https://huggingface.co/bharatgenai/Param2-Embedding-1.4B), run `hf auth login`, then `pip install -r requirements-model.txt`. The first start downloads 3.2 GB. It uses an NVIDIA GPU if there is one, and otherwise the processor. To force it, set `PARAM2_BACKEND=local`. We checked it on 17 December: for Hindi, English and Malayalam sentences the local vectors matched the API's (cosine similarity 1.0000). On a laptop processor that was busy with another job, loading the model and the first reading took about three minutes. |
+| Through the API | Copy `.env.example` to `.env` and fill in `PARAM2_API_KEY` (the name `BHARATGEN_API_KEY` also works). Never commit that file. This is how we ran the evaluation. The API is for the event only. |
 
 **A two-minute tour:** open `http://localhost:8000/?demo=1&lang=hi`, read the yellow block, press the dark button twice, then change the language at the top. Open "How it worked this out" at the bottom to see Param 2's numbers.
 
@@ -81,7 +91,7 @@ flowchart LR
   F --> G["Written lines and<br/>counter-moves from the library"]
 ```
 
-Embeddings alone answer "which move does this sentence look like?" A call is a series of sentences, so [`app/engine.py`](app/engine.py) scores the whole series:
+Embeddings alone answer "which move does this sentence look like?" A call is a series of sentences, so [`src/app/engine.py`](src/app/engine.py) scores the whole series:
 
 - Each script is a small left-to-right hidden Markov model. The next move is likeliest, skipping ahead costs something, and going back costs a lot.
 - The evidence for each step is Param 2's similarity between your sentence and the phrases for that move.
@@ -90,20 +100,20 @@ Embeddings alone answer "which move does this sentence look like?" A call is a s
 
 In our tests this did **not** improve the guess of the next move: the last sentence alone does as well. It does help to tell scam calls from genuine ones, because evidence adds up over the call. [The evaluation](docs/EVALUATION.md) has both results.
 
-This is arithmetic with five settings, all chosen on separate development data. It is not a second AI model. Nothing on the page is generated: every line is written in [`data/`](data) and looked up.
+This is arithmetic with five settings, all chosen on separate development data. It is not a second AI model. Nothing on the page is generated: every line is written in [`src/data/`](src/data) and looked up.
 
 ## Every model call
 
-Only [`app/param2.py`](app/param2.py) talks to a model, and the model is always Param 2 Embedding: `bharatgenai/Param2-Embedding-1.4B` when run on your machine, or `param2-embedding` on the Embeddathon API, which is how we ran it.
+Only [`src/app/param2.py`](src/app/param2.py) talks to a model, and the model is always Param 2 Embedding: `bharatgenai/Param2-Embedding-1.4B` when run on your machine, or `param2-embedding` on the Embeddathon API, which is how we ran it.
 
 | When | What is sent to Param 2 | Kind | Where |
 | --- | --- | --- | --- |
-| Once, before release | Library phrases and ordinary-call phrases | passage | `scripts/build_vectors.py` |
-| Once, before release | The eight example texts | query | `scripts/build_vectors.py` |
+| Once, before release | Library phrases and ordinary-call phrases | passage | `src/scripts/build_vectors.py` |
+| Once, before release | The eight example texts | query | `src/scripts/build_vectors.py` |
 | When the app starts | The word "नमस्ते", to load the model | query | `Param2.warm_up` |
-| When the app starts, only if `data/vectors.npz` is missing or older than `data/*.yaml` | Library phrases | passage | `Engine.__init__` |
+| When the app starts, only if `src/data/vectors.npz` is missing or older than `src/data/*.yaml` | Library phrases | passage | `Engine.__init__` |
 | When you press "Show the next move" | Your sentences from this call | query | `Engine.similarities` |
-| When we test | Public and simulated test sentences | query | `eval/` |
+| When we test | Public and simulated test sentences | query | `evaluation/common.py` (`CachedParam2`) |
 
 No other model is used: no language model, no re-ranker, no speech, no translation, no second embedder. A test fails if one appears in the app code. While the app runs, `/api/model-calls` lists the calls it has made, without the text.
 
@@ -111,7 +121,7 @@ We used an AI coding assistant to help write code, the library lines and the tes
 
 ## Results
 
-<!-- results:start (written by eval/run.py) -->
+<!-- results:start (written by evaluation/run.py) -->
 | System | Next move is the one shown | Next move is in the first two | Right script after one sentence |
 | --- | --- | --- | --- |
 | **Agli Chaal (Param 2 + script order)** | 73% (63 to 81) | 91% (84 to 95) | 97% (84 to 99) |
@@ -139,20 +149,20 @@ The full report, with results by language and what the numbers do not show, is i
 To measure it again:
 
 ```bash
-python scripts/build_vectors.py   # only after changing data/*.yaml
-python eval/tune.py               # chooses the five settings, on development data
-python eval/run.py                # writes docs/EVALUATION.md and the tables above
+python src/scripts/build_vectors.py   # only after changing src/data/*.yaml
+python evaluation/tune.py             # chooses the five settings, on development data
+python evaluation/run.py              # writes docs/EVALUATION.md, the tables above and evaluation/outputs/
 pytest                            # needs no model
 ```
 
-The evaluation needs Param 2 vectors for about 7,000 short texts. They are saved in `eval/.cache.npz`, so `python eval/run.py` repeats our results without calling the model. Only new or changed texts are sent to Param 2.
+The evaluation needs Param 2 vectors for about 7,000 short texts. They are saved in `evaluation/.cache.npz`, so `python evaluation/run.py` repeats our results without calling the model. Only new or changed texts are sent to Param 2.
 
 ## What is real and what is not
 
 | | |
 | --- | --- |
 | Real | Scam steps, taken from government alerts and news reports (each script lists its sources). Official warnings, copied word for word. Param 2 reading your text. |
-| Simulated | The callers' exact words, the call stories in `eval/calls.yaml`, and both public test sets, whose authors say they are synthetic. |
+| Simulated | The callers' exact words, the call stories in `evaluation/calls.yaml`, and both public test sets, whose authors say they are synthetic. |
 | Not done | No test with real victims, no user study, and no endorsement by I4C, RBI, SEBI or any bank. |
 
 ## Limits
@@ -177,13 +187,14 @@ There is no account, database or analytics. Your sentences are held in the open 
 ## Repository
 
 ```
-app/       param2.py (the model), engine.py (the sequence), library.py, server.py
-data/      scripts, counter-moves, ordinary calls, official notices, saved vectors, settings
-web/       the page: plain HTML, CSS and JavaScript, no build step
-eval/      test data, tuning, evaluation, report writer
-scripts/   builds the vectors; prepares the public data
-tests/     17 tests that need no model
-docs/      the evaluation report
+src/app/        param2.py (the model), engine.py (the sequence), library.py, server.py
+src/data/       scripts, counter-moves, ordinary calls, official notices, saved vectors, settings
+src/web/        the page: plain HTML, CSS and JavaScript, no build step
+src/scripts/    builds the vectors; prepares the public data
+evaluation/     test queries, outputs for every query, results, tuning and report writer
+tests/          18 tests that need no model
+docs/           the evaluation report and a screenshot
+extra/          slides, one-page summary and the demo video
 ```
 
 ## Credits

@@ -1,6 +1,6 @@
 # How well does it work?
 
-This file is written by `python eval/run.py`. No number here was typed by hand. Ranges in brackets are 95% Wilson intervals.
+This file is written by `python evaluation/run.py`. No number here was typed by hand. Ranges in brackets are 95% Wilson intervals.
 
 ## The short version
 
@@ -69,11 +69,11 @@ By language (small numbers, so read the ranges):
 | Assamese | 50% (9 to 91) | 2 |
 | Odia | 100% (34 to 100) | 2 |
 
-Call stories that follow a real reported case (sources are in `eval/calls.yaml`): 62% (41 to 79) of 21 moments.
+Call stories that follow a real reported case (sources are in `evaluation/calls.yaml`): 62% (41 to 79) of 21 moments.
 
 Every sentence also has a correct move of its own. With the whole call heard, 97% (92 to 99) of sentences were placed on exactly the right move.
 
-Most misses are steps that this caller skipped: the wanted move is then the second one on the page. Where it goes wrong: 20 times right script, wrong step, 5 times script not recognised. The full list is under `misses` in `eval/results.json`.
+Most misses are steps that this caller skipped: the wanted move is then the second one on the page. Where it goes wrong: 20 times right script, wrong step, 5 times script not recognised. The full list is under `misses` in `evaluation/results.json`.
 
 ## Test 2: does it stay quiet on genuine messages?
 
@@ -112,7 +112,7 @@ These are single messages, while the product is made for a call that unfolds. Ma
 ## How it was set up
 
 - Model: `bharatgenai/Param2-Embedding-1.4B`, 1024 of 2048 dimensions, the default retrieval instruction on user sentences and none on library phrases.
-- Five settings, chosen on the development half of the public data by `eval/tune.py`: temperature 0.01, floor 0.573, skip 0.7, sure 7.21, maybe 2.4. The "sure" level allows 2% of genuine development messages and the "maybe" level 8%.
+- Five settings, chosen on the development half of the public data by `evaluation/tune.py`: temperature 0.01, floor 0.573, skip 0.7, sure 7.21, maybe 2.4. The "sure" level allows 2% of genuine development messages and the "maybe" level 8%.
 - We ran the whole test twice. After the first run, the Bengali example on our own page was misread, because people say "current" for electricity and the library had only the formal word. We added four everyday phrases for that one move and ran everything again. We wrote them from that example, not from a test sentence, and we did not change anything to remove the false alarms the first run had shown us.
 - The word-matching baseline went through the same tuning on the same data.
 

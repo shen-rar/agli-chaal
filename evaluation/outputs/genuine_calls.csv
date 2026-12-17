@@ -1,0 +1,17 @@
+﻿call,language,sentences,param2_status,param2_script,param2_right,words_status,words_right
+g-passport,hi,थाने से फ़ोन आया कि पासपोर्ट की जाँच के लिए कल सिपाही घर आएगा | कहा कि आधार और बिजली का बिल तैयार रखना,none,,True,none,True
+g-bank-branch,en,My bank called about my KYC | They said I should come to the branch with my documents and not share anything on the phone,unsure,kyc,False,none,True
+g-courier,ta,கூரியர் பையன் போன் செய்து வீட்டில் இருக்கிறீர்களா என்று கேட்டான் | பார்சலை வாசலில் கொடுத்துவிட்டுப் போனான்,none,,True,unsure,False
+g-power,te,రేపు మా వీధిలో మరమ్మతుల కోసం కరెంట్ ఉండదని విద్యుత్ శాఖ మెసేజ్ పంపింది,match,power,False,none,True
+g-bill,bn,"বিদ্যুতের বিল এসেছে, শেষ তারিখ কুড়ি তারিখ | আমি অফিসের অ্যাপে গিয়ে জমা দিয়ে দিলাম",none,,True,none,True
+g-job,mr,कंपनीच्या एचआरने मुलाखतीसाठी सोमवारी ऑफिसला बोलावलं आहे | येताना मूळ प्रमाणपत्रं आणायला सांगितली,unsure,job,False,none,True
+g-son,gu,દીકરાનો ફોન આવ્યો કે ટ્રેન મોડી છે | સ્ટેશને લેવા આવવાનું કહ્યું,none,,True,none,True
+g-emi,hi-Latn,Bank ka message aaya ki paanch tareekh ko EMI kategi | Account mein balance rakhne ko bola hai,none,,True,none,True
+g-hospital,ml,ആശുപത്രിയിൽ നിന്ന് നാളത്തെ അപ്പോയിന്റ്മെന്റ് ഓർമ്മിപ്പിക്കാൻ വിളിച്ചു,none,,True,none,True
+g-otp,kn,"ನಾನು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಪಾವತಿ ಮಾಡುವಾಗ ಒಟಿಪಿ ಬಂತು, ಯಾರಿಗೂ ಹೇಳಬೇಡಿ ಎಂದು ಬರೆದಿತ್ತು",none,,True,none,True
+g-sale,pa,ਗੁਆਂਢੀ ਨੇ ਮੇਰਾ ਪੁਰਾਣਾ ਸਕੂਟਰ ਵੇਖ ਕੇ ਖਰੀਦ ਲਿਆ | ਉਸਨੇ ਨਕਦ ਪੈਸੇ ਦਿੱਤੇ,none,,True,none,True
+g-mf,en,My mutual fund company emailed the yearly statement | My SIP went through this month as usual,none,,True,none,True
+g-fees,or,ସ୍କୁଲରୁ ଫୋନ୍ ଆସିଲା ଯେ ଫି ଜମା ଶେଷ ତାରିଖ ଦଶ | ସ୍କୁଲ ଅଫିସରେ ଜମା କରିବାକୁ କହିଲେ,none,,True,none,True
+g-wallet,ur,پولیس اسٹیشن سے فون آیا کہ میرا کھویا ہوا پرس مل گیا ہے | کہا کہ شناختی کارڈ لے کر تھانے آ جائیں,none,,True,none,True
+g-refund,en,The shopping site said my refund was sent back to my bank | I did not have to do anything,none,,True,none,True
+g-chat,as,"কাইলৈ বিয়াঘৰলৈ যাম, সাজু হৈ থাকিবা",none,,True,none,True

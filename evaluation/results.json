@@ -1886,7 +1886,8 @@
  "speed_ms": {
   "median": 1821,
   "worst": 31093,
-  "via": "api"
+  "via": "api",
+  "earlier": true
  },
- "seconds": 864
+ "seconds": 183
 }

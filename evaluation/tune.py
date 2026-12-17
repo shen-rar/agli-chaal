@@ -1,6 +1,6 @@
-"""Chooses the five settings on development data only. Run before eval/run.py.
+"""Chooses the five settings on development data only. Run before evaluation/run.py.
 
-    python eval/tune.py
+    python evaluation/tune.py
 
 The call stories in calls.yaml are never looked at here.
 """

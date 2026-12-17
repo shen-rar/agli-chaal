@@ -15,7 +15,7 @@ import json
 import sys
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "eval" / "external"
+OUT = Path(__file__).resolve().parents[2] / "evaluation" / "external"
 # Their scam labels that match one of our scripts. The rest (OTP theft, unknown) have no single script.
 SCRIPT = {"fake_kyc": "kyc", "lottery": "lottery", "courier_customs": "parcel", "job_offer": "job",
           "electricity_bill": "power", "loan_offer": "loan"}

@@ -1,6 +1,6 @@
-"""Runs the whole evaluation and writes docs/EVALUATION.md and eval/results.json.
+"""Runs the whole evaluation and writes docs/EVALUATION.md, evaluation/results.json and evaluation/outputs/.
 
-    python eval/run.py
+    python evaluation/run.py
 
 Every number in the README and in EVALUATION.md comes from this file.
 """
@@ -128,6 +128,8 @@ def main():
     word_engine = Engine(full, words, word_settings)
     results["systems"]["words"] = {"public": public_test(word_engine), "calls": call_test(word_engine), "settings": word_settings.__dict__}
     param2.save()
+    from outputs import write as write_outputs
+    write_outputs(engine, word_engine)  # one row per test query: what each system returned
 
     # Speed of one reading with nothing remembered: one model call plus the sequence maths.
     sample = [c["events"][0][0] for c in calls()["scam"][:20]]
@@ -147,7 +149,7 @@ def main():
     Path(__file__).with_name("results.json").write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf8", newline="\n")
     from report import write
     write(results)
-    print("Wrote eval/results.json and docs/EVALUATION.md")
+    print("Wrote evaluation/results.json and docs/EVALUATION.md")
 
 
 if __name__ == "__main__":

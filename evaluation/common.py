@@ -10,7 +10,7 @@ import numpy as np
 import yaml
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE.parent / "src"))
 
 from app.engine import Engine, Settings, split_events  # noqa: E402
 from app.library import Library  # noqa: E402

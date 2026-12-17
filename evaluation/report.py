@@ -1,6 +1,6 @@
-"""Turns eval/results.json into docs/EVALUATION.md and the results block in README.md.
+"""Turns evaluation/results.json into docs/EVALUATION.md and the results block in README.md.
 
-    python eval/report.py      (eval/run.py calls this for you)
+    python evaluation/report.py      (evaluation/run.py calls this for you)
 """
 import json
 import re
@@ -76,7 +76,7 @@ def write(r):
 
     doc = f"""# How well does it work?
 
-This file is written by `python eval/run.py`. No number here was typed by hand. Ranges in brackets are 95% Wilson intervals.
+This file is written by `python evaluation/run.py`. No number here was typed by hand. Ranges in brackets are 95% Wilson intervals.
 
 ## The short version
 
@@ -113,11 +113,11 @@ By language (small numbers, so read the ranges):
 
 {table(["Language", "Right", "Moments"], [[LANG.get(k, k), pct(*v), v[1]] for k, v in sorted(c['by_language'].items(), key=lambda x: -x[1][1])])}
 
-Call stories that follow a real reported case (sources are in `eval/calls.yaml`): {pct(*c['reported'])} of {c['reported'][1]} moments.
+Call stories that follow a real reported case (sources are in `evaluation/calls.yaml`): {pct(*c['reported'])} of {c['reported'][1]} moments.
 
 Every sentence also has a correct move of its own. With the whole call heard, {pct(c['placed'], c['events'])} of sentences were placed on exactly the right move.
 
-Most misses are steps that this caller skipped: the wanted move is then the second one on the page. Where it goes wrong: {', '.join(f'{v} times {k}' for k, v in misses.items()) or 'no misses'}. The full list is under `misses` in `eval/results.json`.
+Most misses are steps that this caller skipped: the wanted move is then the second one on the page. Where it goes wrong: {', '.join(f'{v} times {k}' for k, v in misses.items()) or 'no misses'}. The full list is under `misses` in `evaluation/results.json`.
 
 ## Test 2: does it stay quiet on genuine messages?
 
@@ -136,7 +136,7 @@ These are single messages, while the product is made for a call that unfolds. Ma
 ## How it was set up
 
 - Model: `bharatgenai/Param2-Embedding-1.4B`, 1024 of 2048 dimensions, the default retrieval instruction on user sentences and none on library phrases.
-- Five settings, chosen on the development half of the public data by `eval/tune.py`: {', '.join(f'{k} {v}' for k, v in settings.items())}. The "sure" level allows 2% of genuine development messages and the "maybe" level 8%.
+- Five settings, chosen on the development half of the public data by `evaluation/tune.py`: {', '.join(f'{k} {v}' for k, v in settings.items())}. The "sure" level allows 2% of genuine development messages and the "maybe" level 8%.
 - We ran the whole test twice. After the first run, the Bengali example on our own page was misread, because people say "current" for electricity and the library had only the formal word. We added four everyday phrases for that one move and ran everything again. We wrote them from that example, not from a test sentence, and we did not change anything to remove the false alarms the first run had shown us.
 - The word-matching baseline went through the same tuning on the same data.
 
@@ -153,7 +153,7 @@ These are single messages, while the product is made for a call that unfolds. Ma
 
     readme = ROOT / "README.md"
     if readme.exists():
-        block = f"""<!-- results:start (written by eval/run.py) -->
+        block = f"""<!-- results:start (written by evaluation/run.py) -->
 {next_move_table(s)}
 
 {reach_table(s)}
