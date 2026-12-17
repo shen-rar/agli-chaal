@@ -6,6 +6,8 @@ You are on a call that feels wrong. Type what the caller has said so far, in you
 
 Built for the BharatGen Embeddathon 2026. The only AI model in it is **Param 2 Embedding**.
 
+**[Watch the 2-minute demo video](https://drive.google.com/file/d/1mu3dgK2hJLcutQ2jufd3G_jnrvVDyziC/view?usp=sharing)** · [Pitch slides (PDF)](https://drive.google.com/file/d/11oIkTUbBYzx_5IFl9uqUKxu7ynBcqsoW/view?usp=sharing)
+
 ## For judges: check it in five minutes
 
 1. Install and start it (below). The eight examples and the "They just said this" taps work at once, with no model and no network.
