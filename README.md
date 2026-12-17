@@ -6,11 +6,11 @@ You are on a call that feels wrong. Type what the caller has said so far, in you
 
 Built for the BharatGen Embeddathon 2026. The only AI model in it is **Param 2 Embedding**.
 
-**[Watch the 2-minute demo video](https://drive.google.com/file/d/1mu3dgK2hJLcutQ2jufd3G_jnrvVDyziC/view?usp=sharing)** · [Pitch slides (PDF)](https://drive.google.com/file/d/11oIkTUbBYzx_5IFl9uqUKxu7ynBcqsoW/view?usp=sharing)
+**[Try it live: agli-chaal.vercel.app](https://agli-chaal.vercel.app/?demo=1&lang=hi)** · **[Watch the 2-minute demo video](https://drive.google.com/file/d/1mu3dgK2hJLcutQ2jufd3G_jnrvVDyziC/view?usp=sharing)** · [Pitch slides (PDF)](https://drive.google.com/file/d/11oIkTUbBYzx_5IFl9uqUKxu7ynBcqsoW/view?usp=sharing)
 
 ## For judges: check it in five minutes
 
-1. Install and start it (below). The eight examples and the "They just said this" taps work at once, with no model and no network.
+1. Open the live site, <https://agli-chaal.vercel.app>, or install and start it (below). The eight examples and the "They just said this" taps work at once, with no model and no network.
 2. Open `http://localhost:8000/?demo=1&lang=hi`, press **अभी यही कहा** (They just said this) a few times, then change the language at the top.
 3. Press the Malayalam example. Our library has no Malayalam in it, and it still finds the script.
 4. Open **How it worked this out** at the bottom of a result to see Param 2's similarity numbers.
@@ -76,6 +76,8 @@ Open <http://localhost:8000>. The eight examples and all the taps work at once, 
 | --- | --- |
 | On your machine | Accept the terms on the [model page](https://huggingface.co/bharatgenai/Param2-Embedding-1.4B), run `hf auth login`, then `pip install -r requirements-model.txt`. The first start downloads 3.2 GB. It uses an NVIDIA GPU if there is one, and otherwise the processor. To force it, set `PARAM2_BACKEND=local`. We checked it on 17 December: for Hindi, English and Malayalam sentences the local vectors matched the API's (cosine similarity 1.0000). On a laptop processor that was busy with another job, loading the model and the first reading took about three minutes. |
 | Through the API | Copy `.env.example` to `.env` and fill in `PARAM2_API_KEY` (the name `BHARATGEN_API_KEY` also works). Never commit that file. This is how we ran the evaluation. The API is for the event only. |
+
+**The live site** at <https://agli-chaal.vercel.app> runs this same code on Vercel, with no model and no API key (`src/main.py` sets `PARAM2_BACKEND=saved`). The eight examples, the taps, all six display languages and "How it worked this out" work there. Typing a new sentence needs Param 2, which a public server cannot hold (the event's key is for our team only, and the open weights need 3 GB of memory), so there the page says it cannot read new text and points to the examples. To type your own sentences, run it on your machine as above.
 
 **A two-minute tour:** open `http://localhost:8000/?demo=1&lang=hi`, read the yellow block, press the dark button twice, then change the language at the top. Open "How it worked this out" at the bottom to see Param 2's numbers.
 
@@ -193,6 +195,7 @@ src/app/        param2.py (the model), engine.py (the sequence), library.py, ser
 src/data/       scripts, counter-moves, ordinary calls, official notices, saved vectors, settings
 src/web/        the page: plain HTML, CSS and JavaScript, no build step
 src/scripts/    builds the vectors; prepares the public data
+src/main.py     entry point for the live site on Vercel (vercel.json, .vercelignore)
 evaluation/     test queries, outputs for every query, results, tuning and report writer
 tests/          18 tests that need no model
 docs/           the evaluation report and a screenshot
@@ -205,6 +208,7 @@ extra/          slides, one-page summary and the demo video
 - **Official warnings** in `data/notices.json` are quoted from the Press Information Bureau (Ministry of Home Affairs), the Reserve Bank of India and SEBI, each with its link. They stay the property of their issuers.
 - **Test data:** [scam_ham_india_14_languages](https://huggingface.co/datasets/anmolshrivastav/scam_ham_india_14_languages) by anmolshrivastav (MIT), and [indian-scam-sms-synthetic-audited](https://huggingface.co/datasets/Ridham115/indian-scam-sms-synthetic-audited) by Ridham115 (CC BY 4.0). We kept the text, split it in half and mapped the labels to our scripts.
 - **Fonts:** Anek by Ek Type and Noto Nastaliq Urdu by Google, both SIL Open Font Licence 1.1.
+- **Hosting:** Vercel (free plan).
 - **Libraries:** FastAPI, Uvicorn, NumPy, PyYAML, HTTPX, PyTorch, Transformers, pytest.
 
 Code and scam library: [MIT](LICENSE).

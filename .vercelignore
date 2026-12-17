@@ -1,0 +1,13 @@
+# Only the app goes to Vercel. Never the key.
+.env
+.venv
+venv
+extra
+evaluation
+tests
+docs
+*.mp4
+__pycache__
+.pytest_cache
+.env.*
+.vercel

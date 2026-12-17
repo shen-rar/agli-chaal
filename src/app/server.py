@@ -28,16 +28,31 @@ def _warm_up() -> None:
     state["model"] = "ready" if state["param2"].warm_up() else "saved-only"
 
 
+_starting = threading.Lock()
+
+
+def _start() -> None:
+    """Loads the library and the model once. Runs at startup, or on the first request where a host
+    (such as a serverless platform) skips the startup step."""
+    with _starting:
+        if "engine" in state:
+            return
+        param2, library = Param2(), Library()
+        try:
+            engine = Engine(library, param2)  # library vectors are saved, so no model call
+        except Exception as e:
+            raise SystemExit("data/vectors.npz is missing or older than data/*.yaml. "
+                             f"Run: python scripts/build_vectors.py  ({type(e).__name__}: {str(e).splitlines()[0][:160]})") from e
+        state.update(param2=param2, library=library, engine=engine)
+        if getattr(param2, "backend", None) == "saved":
+            _warm_up()  # nothing to load
+        else:
+            threading.Thread(target=_warm_up, daemon=True).start()  # the page opens while the model loads
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    state["param2"] = Param2()
-    state["library"] = Library()
-    try:
-        state["engine"] = Engine(state["library"], state["param2"])  # library vectors are saved, so no model call
-    except Exception as e:
-        raise SystemExit("data/vectors.npz is missing or older than data/*.yaml. "
-                         f"Run: python scripts/build_vectors.py  ({type(e).__name__}: {str(e).splitlines()[0][:160]})") from e
-    threading.Thread(target=_warm_up, daemon=True).start()       # the page opens while the model loads
+    _start()
     yield
 
 
@@ -48,6 +63,8 @@ app = FastAPI(title="Agli Chaal", lifespan=lifespan, docs_url=None, redoc_url=No
 async def revalidate(request, call_next):
     """Browsers must check for a newer page, script or style each time, so an update is never half-loaded.
     Fonts and the icon never change, so they are kept for a week without asking again."""
+    if "engine" not in state and request.url.path.startswith("/api/"):
+        _start()
     response = await call_next(request)
     path = request.url.path
     forever = path.startswith("/fonts/") or path.endswith(".svg")
