@@ -1,4 +1,4 @@
-import { LANGUAGE_NAMES, STRINGS } from "./strings.js";
+import { LANGUAGE_NAMES, SCRIPT_NAMES, STRINGS } from "./strings.js";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -31,6 +31,7 @@ async function read() {
     if (r.status === 503) { await checkModel(); problem("offline"); return false; }
     if (!r.ok) throw new Error(r.status);
     result = await r.json();
+    labels(); // hide the examples first, so the scroll below lands in the right place
     draw();
     const sheet = $("sheet");
     sheet.focus({ preventScroll: true });
@@ -95,13 +96,16 @@ function labels() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach((n) => { n.textContent = t(n.dataset.t); });
   $("call").setAttribute("aria-label", t("call"));
+  $("said").placeholder = t("placeholder");
   const going = events.length > 0;
   if (going) document.querySelector("label[for=said]").textContent = t("askMore");
   $("restart").hidden = !going;
   $("examples").hidden = going;
   document.querySelector(".tagline").hidden = going;
   $("example-list").replaceChildren(...library.examples.map((x) => el("li", {},
-    el("button", { type: "button", lang: x.lang, onclick: () => { $("said").value = x.text; say(x.text); } }, x.text))));
+    el("button", { type: "button", class: "example", onclick: () => { $("said").value = x.text; say(x.text); } },
+      el("span", { class: "chip", lang: x.lang }, SCRIPT_NAMES[x.lang] ?? x.lang),
+      el("span", { class: "example-text", lang: x.lang, dir: "auto" }, x.text)))));
 }
 
 /* -- the scoresheet ------------------------------------------------------- */
@@ -112,17 +116,41 @@ const callButton = () => el("a", { class: "big", href: "tel:1930" }, t("call"));
 function draw() {
   const sheet = $("sheet");
   if (!result || result.status === "empty") {
-    sheet.replaceChildren(heads(), el("div", { class: "blank" }, [1, 2, 3, 4, 5, 6].map((n) =>
-      el("div", { class: "row" }, el("span", { class: "num" }, String(n)), n === 1 && el("p", { class: "blank-note" }, t("blank"))))));
+    sheet.replaceChildren(welcome());
   } else if (result.status === "none") {
     sheet.replaceChildren(
-      el("div", { class: "verdict" }, el("h2", {}, t("none"))),
+      el("div", { class: "verdict" }, pill("none"), el("h2", {}, t("none"))),
       el("p", { class: "none-body" }, t("noneBody")),
       ...result.events.map((e) => el("p", { class: "told" }, el("b", {}, t("told"), ": "), e.text)),
       el("div", { class: "after" }, el("div", { class: "helpline" }, callButton(), el("p", {}, t("callNote")))));
   } else {
     drawMatch(sheet);
   }
+}
+
+const pill = (status) => el("p", { class: `pill ${status}` }, t({ match: "pillMatch", unsure: "pillUnsure", none: "pillNone" }[status]));
+
+/** The empty sheet: three steps, and one real move from the library as a sample. */
+function welcome() {
+  const s = script("arrest"), m = s?.moves[2];
+  return el("div", { class: "welcome" },
+    el("h2", {}, t("howTitle")),
+    el("ol", { class: "steps" }, ["how1", "how2", "how3"].map((k, i) =>
+      el("li", {}, el("span", { class: "step-num" }, String(i + 1)), el("p", {}, t(k))))),
+    m && el("div", { class: "sample", "aria-hidden": "true" },
+      el("p", { class: "sample-label" }, t("sample")),
+      el("div", { class: "next still" },
+        el("span", { class: "num" }, "3"),
+        el("div", {},
+          el("h3", {}, t("next")),
+          el("blockquote", {}, `“${pick(m.say)}”`),
+          el("p", { class: "do" }, el("b", {}, t("you"), ": "), pick(library.counterMoves[m.do]))))));
+}
+
+/** One segment per move: played, the next one, and the rest. */
+function progress(s, next) {
+  return el("div", { class: "progress", "aria-hidden": "true" }, s.moves.map((m, i) =>
+    el("span", { class: i === next ? "seg next-seg" : result.seen.includes(m.id) ? "seg done" : "seg" })));
 }
 
 function drawMatch(sheet) {
@@ -156,8 +184,10 @@ function drawMatch(sheet) {
   const warn = s.moves[next >= 0 ? next : now];
   sheet.replaceChildren(
     el("div", { class: "verdict" },
+      pill(result.status),
       el("h2", {}, t(result.status, { name: pick(s.name) })),
       el("p", { class: "place" }, t("place", { n: now + 1, total: s.moves.length })),
+      progress(s, next),
       other && other.share > 0.15 && el("p", { class: "also" }, `${t("also")}: ${pick(script(other.script).name)}`)),
     heads(),
     el("ol", {}, before),

@@ -41,6 +41,14 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="Agli Chaal", lifespan=lifespan, docs_url=None, redoc_url=None)
 
 
+@app.middleware("http")
+async def revalidate(request, call_next):
+    """Browsers must check for a newer page, script or style each time, so an update is never half-loaded."""
+    response = await call_next(request)
+    response.headers.setdefault("Cache-Control", "no-cache")
+    return response
+
+
 class Event(BaseModel):
     """Either what the user typed, or a move they tapped."""
     text: str | None = Field(None, max_length=1500)
