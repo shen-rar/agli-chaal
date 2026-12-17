@@ -4,12 +4,15 @@
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, model_validator
 
@@ -43,10 +46,17 @@ app = FastAPI(title="Agli Chaal", lifespan=lifespan, docs_url=None, redoc_url=No
 
 @app.middleware("http")
 async def revalidate(request, call_next):
-    """Browsers must check for a newer page, script or style each time, so an update is never half-loaded."""
+    """Browsers must check for a newer page, script or style each time, so an update is never half-loaded.
+    Fonts and the icon never change, so they are kept for a week without asking again."""
     response = await call_next(request)
-    response.headers.setdefault("Cache-Control", "no-cache")
+    path = request.url.path
+    forever = path.startswith("/fonts/") or path.endswith(".svg")
+    response.headers.setdefault("Cache-Control", "public, max-age=604800, immutable" if forever else "no-cache")
     return response
+
+
+# Text is sent compressed: the library and the interface strings shrink to about a fifth.
+app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 
 class Event(BaseModel):
@@ -67,8 +77,15 @@ class ReadRequest(BaseModel):
 
 
 @app.get("/api/library")
-def library():
-    return state["library"].public()
+def library(request: Request):
+    """The library only changes when the server restarts, so a browser that has it already gets "not modified"."""
+    if "library_json" not in state:
+        body = json.dumps(state["library"].public(), ensure_ascii=False, separators=(",", ":")).encode()
+        state["library_json"], state["library_tag"] = body, '"' + hashlib.sha256(body).hexdigest()[:16] + '"'
+    headers = {"ETag": state["library_tag"], "Cache-Control": "no-cache"}
+    if request.headers.get("if-none-match") == state["library_tag"]:
+        return Response(status_code=304, headers=headers)
+    return Response(state["library_json"], media_type="application/json", headers=headers)
 
 
 @app.get("/api/status")
