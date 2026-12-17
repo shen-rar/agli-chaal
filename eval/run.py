@@ -139,6 +139,10 @@ def main():
             live.read([{"text": t + " "}, {"text": t + " !"}])
             laps.append(1000 * (time.perf_counter() - t0))
         results["speed_ms"] = {"median": round(float(np.median(laps))), "worst": round(max(laps)), "via": param2.model.backend}
+    else:  # no model now, e.g. after the API closed: keep the speed measured earlier, and say so
+        old = Path(__file__).with_name("results.json")
+        if old.exists() and "speed_ms" in (earlier := json.loads(old.read_text(encoding="utf8"))):
+            results["speed_ms"] = {**earlier["speed_ms"], "earlier": True}
     results["seconds"] = round(time.perf_counter() - started)
     Path(__file__).with_name("results.json").write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf8", newline="\n")
     from report import write

@@ -6,6 +6,25 @@ You are on a call that feels wrong. Type what the caller has said so far, in you
 
 Built for the BharatGen Embeddathon 2026. The only AI model in it is **Param 2 Embedding**.
 
+## For judges: check it in five minutes
+
+1. Install and start it (below). The eight examples and the "They just said this" taps work at once, with no model and no network.
+2. Open `http://localhost:8000/?demo=1&lang=hi`, press **अभी यही कहा** (They just said this) a few times, then change the language at the top.
+3. Press the Malayalam example. Our library has no Malayalam in it, and it still finds the script.
+4. Open **How it worked this out** at the bottom of a result to see Param 2's similarity numbers.
+5. Type a new sentence. This needs Param 2 running. **The Embeddathon API closes at 6 pm on 17 December**, so after that use the open weights (see "To type your own sentences").
+6. Check the numbers: `python eval/run.py` recomputes every result from the Param 2 vectors saved in `eval/.cache.npz`, with no model call. The answers are in [docs/EVALUATION.md](docs/EVALUATION.md).
+
+| Rule | How this project meets it |
+| --- | --- |
+| Param 2 Embedding is the only AI model | Only [`app/param2.py`](app/param2.py) calls a model. A test fails if another model library appears in the app. |
+| README lists every model call | See "Every model call" below. `/api/model-calls` lists the calls made while it runs. |
+| Short evaluation | [docs/EVALUATION.md](docs/EVALUATION.md): 31 scam and 16 genuine call stories in 15 languages, and two public test sets. |
+| At least two languages | Input in any language Param 2 reads, measured in 15 and Hinglish. Display in English, Hindi, Tamil, Telugu, Bengali and Marathi. |
+| Finds and shows content, writes nothing | Every line on screen is stored in [`data/`](data). |
+| Credit for libraries and data | See "Credits". |
+| No API key in the code | The key is read from `.env`, which Git ignores. |
+
 ![The scoresheet after two events in Hindi](docs/screenshot.png)
 
 ## The problem
@@ -75,13 +94,14 @@ This is arithmetic with five settings, all chosen on separate development data. 
 
 ## Every model call
 
-Only [`app/param2.py`](app/param2.py) talks to a model, and the model is always `bharatgenai/Param2-Embedding-1.4B`.
+Only [`app/param2.py`](app/param2.py) talks to a model, and the model is always Param 2 Embedding: `bharatgenai/Param2-Embedding-1.4B` when run on your machine, or `param2-embedding` on the Embeddathon API, which is how we ran it.
 
 | When | What is sent to Param 2 | Kind | Where |
 | --- | --- | --- | --- |
 | Once, before release | Library phrases and ordinary-call phrases | passage | `scripts/build_vectors.py` |
 | Once, before release | The eight example texts | query | `scripts/build_vectors.py` |
 | When the app starts | The word "नमस्ते", to load the model | query | `Param2.warm_up` |
+| When the app starts, only if `data/vectors.npz` is missing or older than `data/*.yaml` | Library phrases | passage | `Engine.__init__` |
 | When you press "Show the next move" | Your sentences from this call | query | `Engine.similarities` |
 | When we test | Public and simulated test sentences | query | `eval/` |
 
@@ -125,7 +145,7 @@ python eval/run.py                # writes docs/EVALUATION.md and the tables abo
 pytest                            # needs no model
 ```
 
-The evaluation sends about 6,700 short texts to Param 2, so it takes a while. Vectors are remembered in `eval/.cache.npz` and a second run is quick.
+The evaluation needs Param 2 vectors for about 7,000 short texts. They are saved in `eval/.cache.npz`, so `python eval/run.py` repeats our results without calling the model. Only new or changed texts are sent to Param 2.
 
 ## What is real and what is not
 

@@ -93,7 +93,7 @@ class Param2:
                 vectors = self._run_local(texts, kind)
         self.total_calls += 1
         self.calls.appendleft({
-            "model": MODEL_ID, "via": self.backend, "kind": kind, "texts": len(texts),
+            "model": (os.getenv("PARAM2_API_MODEL") or API_MODEL) if self.backend == "api" else MODEL_ID, "via": self.backend, "kind": kind, "texts": len(texts),
             "ms": round((time.perf_counter() - started) * 1000), "at": time.strftime("%H:%M:%S"),
         })
         return vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
